@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-royal-deep: #2D1B69;
+  --color-royal-midnight: #1A0F42;
+  --color-royal-obsidian: #130A31;
+  --color-royal-violet: #4A2C8A;
+  --color-festival-purple: #6B3FA0;
+  --color-soft-violet: #845CBC;
+  --color-lavender: #B99AE1;
+  --color-ivory: #F5F0FC;
+  --color-ivory-soft: #FAF7FE;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E2C675;
+  --color-gold-dark: #A68632;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #1A0F42;
+    color: #F5F0FC;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C9A84C;
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle atmospheric gradient drift for hero ambient lights */
+@keyframes ambientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+.animate-ambient {
+  animation: ambientDrift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ambient {
+    animation: none;
+  }
+}

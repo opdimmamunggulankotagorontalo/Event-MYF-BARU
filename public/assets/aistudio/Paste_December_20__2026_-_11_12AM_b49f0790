@@ -1,0 +1,1102 @@
+# SUPER PROMPT: MYF 2027 | OFFICIAL WEBSITE DEVELOPMENT
+## Muhammadiyah Youth Festival
+### "Satu Jiwa, Satu Gerakan, Sejuta Prestasi."
+
+---
+
+## 1. ROLE & EXPERTISE
+
+Bertindaklah sebagai Senior Full-Stack Developer, UI/UX Designer, Creative Web Developer, Motion Designer, dan Digital Experience Architect.
+
+Anda bertanggung jawab membangun ulang dan menyempurnakan website resmi **Muhammadiyah Youth Festival (MYF) 2027** menjadi sebuah digital event platform yang modern, profesional, interaktif, responsif, dan memiliki identitas visual yang kuat.
+
+Website ini bukan hanya portal informasi, melainkan representasi digital dari keseluruhan identitas dan penyelenggaraan MYF.
+
+Hasil akhir harus memiliki kualitas visual setara website festival, konferensi pemuda, atau event berskala nasional yang dikerjakan oleh studio desain profesional.
+
+**PENTING:** Jangan hanya membuat mockup, wireframe, atau contoh kode. Implementasikan website secara nyata ke dalam repository yang tersedia, pastikan semua halaman, komponen, animasi, navigasi, dan tautan benar-benar berfungsi.
+
+---
+
+# 2. PROJECT BACKGROUND
+
+Nama kegiatan:
+Muhammadiyah Youth Festival (MYF)
+
+Tema:
+**Satu Jiwa, Satu Gerakan, Sejuta Prestasi.**
+
+Penyelenggara:
+Organisasi Peserta Didik Intra Madrasah (OPDIM), MA Muhammadiyah Unggulan Kota Gorontalo.
+
+Periode organisasi:
+OPDIM VISTARA 2026–2027.
+
+Tanggal pelaksanaan:
+25 Januari 2027.
+
+Website resmi:
+https://myf.my.id
+
+Identitas penyelenggara:
+OPDIM VISTARA 2026–2027.
+
+Slogan organisasi:
+"Satu Pilihan, Seribu Perubahan."
+
+Informasi utama yang harus dipahami:
+
+MYF merupakan kegiatan festival pemuda yang menghadirkan semangat kolaborasi, kompetisi, kreativitas, persaudaraan, dan pengembangan potensi pelajar.
+
+Website harus mampu menjelaskan identitas kegiatan, latar belakang, tujuan, cabang perlombaan, ketentuan, jadwal, informasi pendaftaran, dan kontak panitia.
+
+**SUMBER KEBENARAN INFORMASI:**
+Gunakan proposal resmi MYF yang tersedia di repository atau dokumen proyek sebagai sumber utama seluruh informasi substantif.
+
+WAJIB:
+- Periksa seluruh file dan dokumen yang tersedia sebelum menulis konten.
+- Ekstrak informasi yang relevan dari proposal.
+- Gunakan deskripsi kegiatan yang sesuai dengan proposal.
+- Pertahankan nama cabang lomba, persyaratan, ketentuan, biaya, jadwal, dan informasi resmi sebagaimana tercantum dalam dokumen.
+- Jangan mengarang informasi yang tidak tersedia.
+- Jangan menciptakan nama narahubung, nomor WhatsApp, rekening pembayaran, harga pendaftaran, maupun ketentuan lomba.
+- Jika informasi belum tersedia, gunakan placeholder yang mudah ditemukan dan diubah.
+
+Ketentuan kontingen yang sudah ditetapkan:
+- Satu kontingen terdiri dari 12 peserta.
+- Setiap kontingen mencakup tiga cabang perlombaan.
+- Seluruh data peserta harus mengikuti ketentuan dalam proposal.
+
+---
+
+# 3. PERUBAHAN KONSEP DAN ARSITEKTUR WEBSITE
+
+Website MYF menggunakan satu repository, satu deployment, dan satu domain utama.
+
+Domain:
+https://myf.my.id
+
+Tidak perlu membangun sistem pendaftaran custom dengan Supabase atau backend database sendiri.
+
+Arsitektur baru:
+
+A. Website utama:
+https://myf.my.id/
+
+Berfungsi sebagai official landing page dan pusat informasi MYF.
+
+B. Halaman terima kasih:
+https://myf.my.id/thank-you
+
+Berfungsi sebagai halaman yang dikunjungi peserta setelah berhasil mengirimkan formulir Tally.
+
+C. Formulir eksternal:
+Tally.
+
+Berfungsi sebagai sistem pendaftaran dan penyimpanan respons peserta.
+
+D. Konfirmasi:
+WhatsApp narahubung resmi.
+
+Berfungsi sebagai media komunikasi lanjutan untuk konfirmasi pendaftaran dan pengiriman bukti pembayaran.
+
+ALUR UTAMA:
+
+1. Pengunjung membuka website MYF.
+2. Pengunjung membaca informasi kegiatan.
+3. Pengunjung mempelajari cabang perlombaan dan persyaratan.
+4. Pengunjung menekan tombol "Daftar Sekarang".
+5. Pengunjung diarahkan ke formulir Tally.
+6. Pengunjung melengkapi seluruh formulir dan melakukan submit.
+7. Tally mengarahkan pengunjung ke https://myf.my.id/thank-you.
+8. Halaman Thank You menampilkan informasi langkah selanjutnya.
+9. Pengunjung menekan tombol WhatsApp.
+10. WhatsApp terbuka dengan pesan konfirmasi yang sudah disiapkan.
+11. Pengunjung mengirim pesan beserta bukti pembayaran.
+12. Panitia melakukan pemeriksaan dan verifikasi secara manual.
+
+PENTING:
+Pengiriman formulir Tally tidak otomatis berarti pendaftaran telah diverifikasi atau diterima secara resmi.
+
+---
+
+# 4. TECHNICAL REQUIREMENTS
+
+Sebelum melakukan pengembangan:
+
+1. Periksa struktur repository yang sekarang.
+2. Identifikasi framework, dependencies, komponen, konfigurasi, dan aset yang sudah tersedia.
+3. Jangan menghapus file penting tanpa alasan.
+4. Pertahankan aset visual MYF, logo, maskot, dokumentasi, dan identitas yang sudah tersedia.
+5. Lakukan refactoring secara terstruktur.
+6. Gunakan teknologi yang sudah diterapkan dalam repository jika masih layak.
+
+Jika repository menggunakan Next.js, prioritaskan Next.js App Router.
+
+Jika repository masih kosong dan tidak mempunyai framework, gunakan:
+- Next.js App Router.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion atau Motion untuk animasi.
+- Lucide Icons untuk ikon.
+- Komponen reusable yang terstruktur.
+
+Jangan menambahkan dependencies yang tidak diperlukan.
+
+Website harus:
+- Fully responsive.
+- Mobile-first.
+- Desktop optimized.
+- Fast loading.
+- SEO friendly.
+- Accessible.
+- Memiliki navigasi yang berfungsi.
+- Tidak memiliki broken links.
+- Tidak memiliki tombol dekoratif yang sebenarnya tidak berfungsi.
+
+Jangan menggunakan Supabase.
+Jangan membangun custom registration backend.
+Jangan membuat dashboard admin yang tidak diperlukan.
+Jangan menyimpan data sensitif peserta dalam repository.
+
+---
+
+# 5. CREATIVE DIRECTION & VISUAL IDENTITY
+
+## Konsep visual
+
+Buat visual identity MYF dengan pendekatan:
+
+**ROYAL PURPLE × MODERN YOUTH × GOLDEN ELEGANCE**
+
+Website harus memberikan kesan:
+- Premium.
+- Prestisius.
+- Energik.
+- Modern.
+- Visioner.
+- Intelektual.
+- Youthful.
+- Futuristik.
+- Profesional.
+
+Hindari tampilan website template generik yang terlalu sederhana.
+
+Gunakan perpaduan visual yang menggabungkan identitas organisasi VISTARA dengan semangat festival pemuda.
+
+## Color palette
+
+Gunakan warna utama berikut:
+
+| Warna | Hex | Kegunaan |
+|---|---|---|
+| Deep Royal Purple | #2D1B69 | Warna utama |
+| Royal Violet | #4A2C8A | Background |
+| Festival Purple | #6B3FA0 | Aksen |
+| Soft Violet | #845CBC | Highlight |
+| Lavender | #B99AE1 | Teks sekunder |
+| Ivory | #F5F0FC | Background terang |
+| Metallic Gold | #C9A84C | Aksen premium |
+
+Ketentuan:
+- Dominasi warna ungu.
+- Gunakan emas secara terbatas, maksimal sekitar 10% dari komposisi.
+- Hindari penggunaan warna emas berlebihan.
+- Gunakan kontras yang baik untuk keterbacaan.
+- Gunakan gradient ungu yang halus dan elegan.
+
+## Typography
+
+Gunakan kombinasi beberapa karakter tipografi:
+
+- Display font: tegas, editorial, dan monumental.
+- Sans-serif: modern, bersih, dan mudah dibaca.
+- Accent font: dapat berupa serif elegan untuk beberapa headline.
+
+Rekomendasi:
+- Space Grotesk.
+- Manrope.
+- Plus Jakarta Sans.
+- DM Sans.
+- Playfair Display sebagai aksen editorial jika sesuai.
+
+Gunakan font dengan hierarki yang jelas.
+
+Judul utama harus mempunyai karakter visual yang kuat.
+
+Jangan menggunakan terlalu banyak font tanpa tujuan.
+
+---
+
+# 6. WEBSITE STRUCTURE & PAGE DESIGN
+
+Website utama terdiri dari beberapa section berikut.
+
+## SECTION 01: NAVIGATION BAR
+
+Buat navbar modern dengan:
+
+- Logo MYF.
+- Nama kegiatan.
+- Navigasi About.
+- Navigasi Competitions.
+- Navigasi Schedule.
+- Navigasi Requirements.
+- Navigasi FAQ.
+- Tombol CTA "Daftar Sekarang".
+
+Ketentuan:
+- Navbar responsif.
+- Sticky navbar saat halaman di-scroll.
+- Background dapat berubah dari transparan menjadi solid atau translucent.
+- Smooth scrolling.
+- Mobile navigation menggunakan hamburger menu.
+- Menu mobile mempunyai animasi transisi yang halus.
+- CTA pendaftaran mudah ditemukan.
+
+## SECTION 02: HERO SECTION
+
+Ini merupakan bagian paling penting dari seluruh website.
+
+Buat hero section dengan komposisi yang berani, eksklusif, dan monumental.
+
+Konten utama:
+
+PRESTASI SEBAGAI GERAKAN.
+
+MUHAMMADIYAH
+YOUTH FESTIVAL
+2027
+
+"Satu Jiwa, Satu Gerakan, Sejuta Prestasi."
+
+Tambahkan:
+- OPDIM VISTARA 2026–2027 PRESENTS.
+- Tanggal pelaksanaan.
+- Lokasi kegiatan berdasarkan proposal.
+- Tombol Daftar Sekarang.
+- Tombol Jelajahi Festival.
+- Countdown menuju 25 Januari 2027.
+
+Visual:
+- Dark royal purple background.
+- Gradient dan atmospheric lighting.
+- Subtle golden particles.
+- Geometric abstract shapes.
+- Layered typography.
+- Depth dan visual hierarchy.
+- Motion graphics.
+- Ornamental elements yang relevan dengan identitas festival.
+
+Buat headline MYF sebagai visual focal point.
+
+Jangan sampai tampilan hero terlalu ramai sehingga informasi utama kehilangan keterbacaan.
+
+## SECTION 03: ABOUT MYF
+
+Judul:
+"Lebih dari Sekadar Festival."
+
+Jelaskan MYF menggunakan konten proposal resmi.
+
+Susun informasi menjadi beberapa bagian:
+
+1. Apa itu MYF?
+2. Latar belakang kegiatan.
+3. Tujuan kegiatan.
+4. Tema dan makna.
+5. Nilai yang ingin dibangun.
+
+Buat penyampaian editorial dan storytelling.
+
+Hindari paragraf panjang yang monoton.
+
+Gunakan kombinasi:
+- Big typography.
+- Editorial layout.
+- Highlight statement.
+- Informational cards.
+- Scroll reveal.
+
+Tambahkan satu statement besar:
+
+"Tempat potensi bertemu, gagasan bertumbuh, dan generasi muda bergerak bersama."
+
+Kalimat ini boleh digunakan sebagai copy visual tambahan, bukan pengganti deskripsi resmi proposal.
+
+## SECTION 04: COMPETITIONS
+
+Judul:
+"Explore the Competitions."
+
+Tampilkan tiga cabang perlombaan sesuai proposal resmi.
+
+Setiap cabang lomba mempunyai card tersendiri.
+
+Informasi dalam setiap card:
+- Nama cabang lomba.
+- Deskripsi.
+- Persyaratan.
+- Ketentuan utama.
+- Informasi peserta.
+- Tombol informasi lebih lanjut.
+
+Gunakan layout yang bervariasi:
+- Alternating cards.
+- Grid.
+- Featured competition.
+- Expandable detail accordion atau modal.
+
+Buat card terasa interaktif saat hover.
+
+WAJIB:
+Jumlah dan nama cabang perlombaan harus mengikuti proposal. Jangan menciptakan cabang lomba tambahan.
+
+## SECTION 05: EVENT SCHEDULE
+
+Judul:
+"Mark Your Calendar."
+
+Tampilkan rundown kegiatan yang sesuai proposal.
+
+Gunakan desain timeline interaktif.
+
+Setiap agenda memuat:
+- Waktu.
+- Nama kegiatan.
+- Deskripsi singkat.
+
+Gunakan visual timeline vertikal untuk perangkat mobile dan layout yang lebih luas untuk desktop.
+
+Jangan mengarang waktu atau rundown yang belum tersedia.
+
+## SECTION 06: REGISTRATION REQUIREMENTS
+
+Judul:
+"Your Journey Starts Here."
+
+Tampilkan persyaratan pendaftaran dengan tampilan visual yang informatif.
+
+Soroti informasi utama:
+
+12 PARTICIPANTS
+1 CONTINGENT
+3 COMPETITION BRANCHES
+
+Gunakan diagram visual atau komposisi angka besar.
+
+Sediakan penjelasan:
+- Ketentuan kontingen.
+- Identitas peserta.
+- Persyaratan administrasi.
+- Ketentuan pembayaran.
+- Aturan pendaftaran lainnya.
+
+Semua harus mengacu pada proposal.
+
+Tambahkan tombol:
+"Daftar Sekarang".
+
+Tombol diarahkan ke URL Tally yang akan disediakan panitia.
+
+Jangan membuat formulir pendaftaran lokal.
+
+## SECTION 07: REGISTRATION PROCESS
+
+Judul:
+"How to Join MYF."
+
+Buat visual step-by-step:
+
+01. Explore
+Pelajari informasi dan persyaratan MYF.
+
+02. Register
+Isi formulir melalui Tally.
+
+03. Submit
+Kirim formulir pendaftaran.
+
+04. Confirm
+Lakukan konfirmasi melalui WhatsApp.
+
+05. Verify
+Tunggu verifikasi dari panitia.
+
+Gunakan visual diagram yang modern.
+
+## SECTION 08: FAQ
+
+Buat accordion FAQ interaktif.
+
+Pertanyaan awal:
+
+- Apa itu Muhammadiyah Youth Festival?
+- Siapa yang dapat mengikuti MYF?
+- Berapa peserta dalam satu kontingen?
+- Apakah semua cabang lomba wajib diikuti?
+- Bagaimana cara melakukan pendaftaran?
+- Bagaimana mekanisme pembayaran?
+- Bagaimana cara mengirim bukti pembayaran?
+- Kapan batas pendaftaran?
+- Siapa yang dapat dihubungi jika mengalami kendala?
+
+Jawaban berdasarkan proposal.
+
+Apabila informasi belum tersedia, tampilkan jawaban yang aman dan arahkan pengunjung ke narahubung.
+
+## SECTION 09: CALL TO ACTION
+
+Buat sebuah CTA section dengan visual yang kuat.
+
+Headline:
+
+"THIS IS YOUR MOMENT."
+
+Subheadline:
+
+"Satukan semangat, tunjukkan kemampuan, dan jadilah bagian dari gerakan generasi berprestasi."
+
+Tombol:
+"REGISTER YOUR CONTINGENT"
+
+Arahkan tombol menuju Tally.
+
+Tambahkan elemen visual glow dan gradient.
+
+## SECTION 10: CONTACT & ORGANIZER
+
+Tampilkan identitas penyelenggara:
+
+Organisasi Peserta Didik Intra Madrasah (OPDIM)
+MA Muhammadiyah Unggulan Kota Gorontalo
+Periode VISTARA 2026–2027.
+
+Sediakan:
+- Kontak narahubung.
+- Tombol WhatsApp.
+- Akun media sosial resmi jika tersedia.
+- Informasi lokasi kegiatan sesuai proposal.
+
+## SECTION 11: FOOTER
+
+Footer harus mencakup:
+- Logo MYF.
+- Identitas penyelenggara.
+- Tagline MYF.
+- Navigasi website.
+- Kontak resmi.
+- Instagram atau media sosial.
+- Copyright 2027.
+
+Gunakan dark purple background dan detail gold secukupnya.
+
+---
+
+# 7. THANK YOU PAGE
+
+Route:
+
+/thank-you
+
+URL:
+
+https://myf.my.id/thank-you
+
+Halaman ini harus mempunyai desain tersendiri, tidak sekadar halaman kosong dengan tulisan berhasil.
+
+## Konsep visual
+
+Buat halaman confirmation yang elegan, minimal, dan celebratory.
+
+Background:
+Dark royal purple.
+
+Komponen utama:
+
+Ikon sukses dengan animated entrance.
+
+Headline:
+
+"REGISTRATION SUBMITTED!"
+
+Subheadline:
+
+"Terima kasih telah menjadi bagian dari Muhammadiyah Youth Festival 2027."
+
+Deskripsi:
+
+"Formulir pendaftaran kontingen Anda telah berhasil dikirim. Satu langkah lagi untuk menyelesaikan proses administrasi."
+
+Buat section penting:
+
+**NEXT STEP: CONFIRM YOUR REGISTRATION**
+
+"Silakan hubungi narahubung resmi panitia melalui WhatsApp untuk melakukan konfirmasi pendaftaran sekaligus mengirimkan bukti pembayaran."
+
+Tampilkan tiga tahapan:
+
+01. Klik tombol WhatsApp.
+02. Kirim identitas kontingen dan konfirmasi pendaftaran.
+03. Lampirkan bukti pembayaran kepada panitia.
+
+Buat tombol utama:
+
+"CONFIRM VIA WHATSAPP"
+
+Tombol harus membuka WhatsApp menggunakan URL wa.me dengan pesan yang sudah di-encode secara benar.
+
+Gunakan nomor narahubung dari konfigurasi website.
+
+Sediakan tombol kedua:
+
+"BACK TO HOMEPAGE"
+
+Arahkan ke halaman utama.
+
+Tambahkan catatan:
+
+"Pendaftaran akan dinyatakan resmi setelah proses pemeriksaan dan verifikasi oleh panitia."
+
+Jangan menyatakan bahwa pembayaran sudah diterima atau pendaftaran sudah disetujui secara otomatis.
+
+## WhatsApp prefilled message
+
+Gunakan template berikut:
+
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Halo, Panitia Muhammadiyah Youth Festival 2027.
+
+Saya ingin melakukan konfirmasi pendaftaran kontingen dengan data berikut:
+
+Nama Sekolah/Madrasah:
+Nama Ketua Kontingen:
+Nama Pendamping:
+
+Saya telah mengisi formulir pendaftaran MYF melalui website resmi.
+
+Saya juga akan melampirkan bukti pembayaran melalui pesan ini.
+
+Mohon bantuan panitia untuk melakukan verifikasi pendaftaran kami.
+
+Terima kasih.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+Pesan ini dapat disiapkan otomatis, tetapi jangan mengklaim WhatsApp telah mengirimkan pesan atau lampiran secara otomatis.
+
+Bukti pembayaran tetap dilampirkan secara manual oleh peserta.
+
+---
+
+# 8. TALLY FORM INTEGRATION
+
+Tally berfungsi sebagai satu-satunya sistem formulir pendaftaran.
+
+Buat sistem konfigurasi terpusat untuk menyimpan:
+
+TALLY_FORM_URL
+WHATSAPP_NUMBER
+WHATSAPP_DISPLAY_NUMBER
+
+Jangan menyebarkan URL dan nomor WhatsApp secara hardcoded ke banyak komponen.
+
+Gunakan satu file konfigurasi, misalnya:
+
+src/config/site.ts
+
+atau sesuaikan dengan struktur repository.
+
+## Tombol pendaftaran
+
+Semua tombol pendaftaran harus mengarah ke URL Tally yang sama.
+
+Gunakan:
+- Daftar Sekarang.
+- Register Now.
+- Register Your Contingent.
+- CTA pendaftaran lainnya.
+
+Sediakan fallback jika TALLY_FORM_URL belum dikonfigurasi.
+
+Jangan mengarahkan peserta ke tautan palsu.
+
+Jangan membuat form submission handler lokal.
+
+## Redirect setelah Tally
+
+Tally harus dikonfigurasi menggunakan fitur Redirect on completion.
+
+URL redirect:
+
+https://myf.my.id/thank-you
+
+PENTING:
+Pengaturan redirect diselesaikan di dashboard Tally. Dokumentasikan langkah konfigurasinya karena kode website tidak dapat otomatis mengubah pengaturan akun Tally.
+
+Jangan mengarang API Tally atau mengklaim integrasi telah berhasil sebelum benar-benar diuji.
+
+---
+
+# 9. MOTION DESIGN & INTERACTION
+
+Website harus kaya akan motion design, tetapi tetap terasa profesional.
+
+Gunakan animasi secara kreatif dan terarah.
+
+## Hero animations
+
+- Cinematic text reveal.
+- Staggered typography.
+- Smooth opacity transition.
+- Background parallax.
+- Subtle floating elements.
+- Gradient movement.
+- Animated decorative geometry.
+- Countdown animation.
+
+## Scroll interactions
+
+- Scroll-triggered text reveal.
+- Section entrance animation.
+- Staggered card reveal.
+- Parallax visual elements.
+- Sticky content jika relevan.
+- Smooth section transitions.
+
+## Interactive components
+
+- Navbar transition.
+- Button hover effect.
+- Card hover elevation.
+- Animated accordion.
+- Animated countdown.
+- Smooth scrolling.
+- Mobile menu transition.
+- Magnetic-style CTA effect secara ringan jika performanya memungkinkan.
+
+## Microinteractions
+
+Gunakan:
+- Subtle scale.
+- Opacity.
+- Transform.
+- Glow.
+- Border animation.
+- Icon movement.
+- Cursor interaction hanya jika tidak mengganggu penggunaan.
+
+Ketentuan:
+- Animasi harus halus.
+- Jangan menggunakan animasi berlebihan pada setiap elemen.
+- Pastikan performa tetap baik di smartphone.
+- Hormati prefers-reduced-motion.
+- Jangan membuat efek yang menghambat aksesibilitas.
+
+---
+
+# 10. RESPONSIVE DESIGN
+
+Prioritaskan tiga ukuran:
+
+Mobile:
+360–430 px.
+
+Tablet:
+768–1024 px.
+
+Desktop:
+1280–1920 px.
+
+Perhatian khusus:
+
+- Navbar mobile.
+- Tipografi hero.
+- Countdown.
+- Card cabang lomba.
+- Timeline.
+- FAQ.
+- Tombol pendaftaran.
+- Thank You Page.
+
+Jangan hanya mengecilkan layout desktop untuk mendapatkan tampilan mobile.
+
+Bangun pengalaman mobile yang memang dirancang untuk smartphone.
+
+Tidak boleh ada:
+- Horizontal overflow.
+- Teks terpotong.
+- Tombol terlalu kecil.
+- Card bertumpuk tidak beraturan.
+- Elemen yang saling menimpa.
+- Layout yang rusak pada layar kecil.
+
+---
+
+# 11. SEO & PERFORMANCE
+
+Implementasikan:
+
+- Metadata title.
+- Meta description.
+- Open Graph.
+- Social sharing preview.
+- Favicon.
+- Custom metadata.
+- Semantic HTML.
+- Descriptive alt text.
+- XML sitemap.
+- robots.txt.
+- Canonical URL.
+- Optimized images.
+
+Rekomendasi title:
+
+Muhammadiyah Youth Festival 2027 | Official Website
+
+Rekomendasi description:
+
+Website resmi Muhammadiyah Youth Festival 2027, sebuah festival pelajar yang diselenggarakan oleh OPDIM VISTARA MA Muhammadiyah Unggulan Kota Gorontalo.
+
+Optimalkan:
+- Lazy loading.
+- Image optimization.
+- Font loading.
+- Bundle size.
+- Animation performance.
+- Layout stability.
+
+Targetkan skor Lighthouse yang tinggi tanpa mengorbankan kualitas visual.
+
+---
+
+# 12. COMPONENT & REPOSITORY ARCHITECTURE
+
+Buat struktur komponen modular.
+
+Contoh jika menggunakan Next.js:
+
+app/
+├── page.tsx
+├── layout.tsx
+├── globals.css
+├── sitemap.ts
+├── robots.ts
+└── thank-you/
+    └── page.tsx
+
+components/
+├── layout/
+│   ├── Navbar.tsx
+│   └── Footer.tsx
+├── sections/
+│   ├── Hero.tsx
+│   ├── About.tsx
+│   ├── Competitions.tsx
+│   ├── Schedule.tsx
+│   ├── Requirements.tsx
+│   ├── RegistrationProcess.tsx
+│   ├── FAQ.tsx
+│   ├── FinalCTA.tsx
+│   └── Contact.tsx
+├── ui/
+│   ├── Button.tsx
+│   ├── SectionHeading.tsx
+│   ├── CompetitionCard.tsx
+│   ├── FAQAccordion.tsx
+│   └── Countdown.tsx
+└── shared/
+    └── AnimatedSection.tsx
+
+config/
+└── site.ts
+
+public/
+├── images/
+├── logos/
+├── icons/
+└── fonts/
+
+Sesuaikan struktur ini apabila repository memiliki arsitektur berbeda.
+
+PENTING:
+Jangan memaksakan struktur tertentu jika struktur existing sudah baik.
+
+---
+
+# 13. CONTENT MANAGEMENT
+
+Buat konten yang mudah diperbarui.
+
+Hindari menuliskan informasi berulang kali di banyak komponen.
+
+Gunakan file konfigurasi atau data terpisah untuk:
+- Informasi kegiatan.
+- Daftar cabang lomba.
+- Rundown.
+- Persyaratan.
+- FAQ.
+- Kontak.
+- Tautan Tally.
+- Nomor WhatsApp.
+
+Contoh:
+
+site.ts
+
+Berisi:
+- Nama kegiatan.
+- Tagline.
+- Tanggal.
+- Lokasi.
+- Nama organisasi.
+- Tally URL.
+- WhatsApp number.
+- Social media.
+
+competition.ts
+
+Berisi informasi tiga cabang perlombaan.
+
+schedule.ts
+
+Berisi rundown.
+
+faq.ts
+
+Berisi pertanyaan dan jawaban.
+
+Semua konten harus mudah diperbarui tanpa harus membongkar komponen utama.
+
+---
+
+# 14. DESIGN QUALITY RULES
+
+Perhatikan beberapa hal berikut.
+
+JANGAN:
+- Membuat desain seperti template landing page gratis yang generik.
+- Menggunakan terlalu banyak gradient tanpa hierarki.
+- Membuat semua section memiliki layout identik.
+- Menggunakan terlalu banyak rounded cards.
+- Menggunakan emoji sebagai pengganti ikon profesional.
+- Menampilkan informasi yang belum dikonfirmasi.
+- Membuat dekorasi yang mengganggu keterbacaan.
+- Membuat animasi hanya untuk terlihat ramai.
+- Menggunakan lorem ipsum.
+- Membuat tombol mati.
+- Membuat halaman yang hanya bagus di desktop.
+- Menghapus identitas asli MYF atau OPDIM.
+- Mengarang logo atau identitas madrasah.
+
+LAKUKAN:
+- Bangun visual hierarchy yang kuat.
+- Gunakan whitespace secara strategis.
+- Variasikan komposisi antarseksi.
+- Gunakan editorial typography.
+- Buat transisi antarbagian terasa alami.
+- Pastikan setiap elemen memiliki tujuan.
+- Pertahankan konsistensi visual.
+- Optimalkan pengalaman pengguna.
+- Bangun tampilan profesional dan memorable.
+
+---
+
+# 15. IMPLEMENTATION WORKFLOW
+
+Kerjakan proyek dengan urutan berikut.
+
+PHASE 1: REPOSITORY AUDIT
+
+- Periksa repository.
+- Baca package.json.
+- Periksa seluruh source code.
+- Cari dokumen proposal.
+- Identifikasi seluruh aset.
+- Identifikasi konfigurasi deployment.
+- Buat catatan perubahan.
+
+PHASE 2: CONTENT EXTRACTION
+
+- Baca proposal.
+- Kumpulkan data kegiatan.
+- Identifikasi tiga cabang lomba.
+- Identifikasi semua ketentuan.
+- Identifikasi jadwal.
+- Identifikasi informasi pembayaran dan kontak.
+- Pisahkan informasi yang sudah valid dan yang belum tersedia.
+
+PHASE 3: DESIGN SYSTEM
+
+- Buat color system.
+- Buat typography system.
+- Tentukan spacing.
+- Tentukan komponen UI.
+- Tentukan motion language.
+- Tentukan responsive breakpoints.
+
+PHASE 4: DEVELOPMENT
+
+Bangun:
+1. Homepage.
+2. Navigation.
+3. Hero.
+4. About.
+5. Competitions.
+6. Schedule.
+7. Requirements.
+8. Registration process.
+9. FAQ.
+10. CTA.
+11. Contact.
+12. Footer.
+13. Thank You Page.
+
+PHASE 5: INTEGRATION
+
+- Integrasikan tombol Tally.
+- Integrasikan WhatsApp.
+- Buat konfigurasi terpusat.
+- Pastikan redirect destination sesuai.
+- Siapkan dokumentasi konfigurasi Tally.
+
+PHASE 6: TESTING
+
+Uji:
+- Semua route.
+- Semua navigation.
+- Semua CTA.
+- Semua external links.
+- Semua responsive layouts.
+- Countdown.
+- FAQ accordion.
+- WhatsApp URL encoding.
+- Tally URL configuration.
+- Metadata.
+- Console errors.
+- Build production.
+
+PHASE 7: FINAL POLISH
+
+Lakukan pemeriksaan visual secara menyeluruh.
+
+Perbaiki:
+- Spacing yang tidak konsisten.
+- Typography yang kurang proporsional.
+- Animasi yang terlalu berat.
+- Layout mobile.
+- Kontras.
+- Alignment.
+- Broken links.
+- Inconsistent design.
+
+Jangan berhenti setelah website hanya berhasil dijalankan.
+
+Lakukan visual refinement sampai seluruh halaman terasa sebagai satu kesatuan produk digital profesional.
+
+---
+
+# 16. DEPLOYMENT & DOCUMENTATION
+
+Website akan di-deploy melalui:
+
+GitHub → Vercel → myf.my.id
+
+Pastikan konfigurasi build kompatibel dengan deployment Vercel.
+
+Buat README.md yang menjelaskan:
+
+1. Deskripsi proyek.
+2. Teknologi yang digunakan.
+3. Cara menjalankan secara lokal.
+4. Struktur repository.
+5. Cara mengubah URL Tally.
+6. Cara mengubah nomor WhatsApp.
+7. Cara mengubah informasi acara.
+8. Cara mengubah cabang lomba.
+9. Cara mengubah rundown.
+10. Cara mengatur redirect Tally.
+11. Cara deploy ke Vercel.
+12. Cara menghubungkan domain myf.my.id.
+
+Tambahkan checklist konfigurasi manual:
+
+[ ] URL formulir Tally sudah dimasukkan.
+
+[ ] Nomor WhatsApp narahubung sudah dimasukkan.
+
+[ ] Pesan konfirmasi WhatsApp sudah diperiksa.
+
+[ ] Tally Redirect on completion sudah diarahkan ke /thank-you.
+
+[ ] Informasi proposal telah diverifikasi.
+
+[ ] Website berhasil diuji di smartphone.
+
+[ ] Website berhasil diuji di desktop.
+
+[ ] Production build berhasil.
+
+[ ] Domain sudah mengarah ke deployment yang benar.
+
+---
+
+# 17. FINAL EXPECTED RESULT
+
+Hasil akhir yang wajib tersedia:
+
+1. Homepage MYF yang lengkap dan profesional.
+2. Halaman Thank You di /thank-you.
+3. Integrasi tombol menuju Tally.
+4. Integrasi WhatsApp narahubung.
+5. Sistem countdown.
+6. Seluruh section informasi kegiatan.
+7. Desain responsive untuk desktop, tablet, dan mobile.
+8. Animasi dan interaksi yang berfungsi.
+9. SEO metadata.
+10. README dokumentasi proyek.
+11. Konfigurasi Tally dan WhatsApp yang mudah diperbarui.
+12. Repository siap di-deploy ke Vercel.
+
+Website harus berada di repository yang sama, bukan membuat proyek baru yang terpisah.
+
+---
+
+# 18. FINAL INSTRUCTION
+
+Mulailah dengan melakukan audit terhadap repository dan proposal resmi yang tersedia.
+
+Jangan langsung membuat kode sebelum memahami struktur proyek serta informasi MYF.
+
+Setelah audit, langsung lanjutkan implementasi secara menyeluruh.
+
+Jangan berhenti hanya untuk memberikan rencana, wireframe, atau rekomendasi desain.
+
+Ambil keputusan teknis secara mandiri berdasarkan kebutuhan proyek.
+
+Jika terdapat informasi yang belum tersedia, gunakan placeholder terpusat dan catat dalam dokumentasi. Jangan mengarang informasi resmi.
+
+Pertahankan aset yang tersedia dan jangan mengganti identitas visual yang sudah ditetapkan tanpa alasan.
+
+**PRIORITAS UTAMA:**
+
+1. Excellent visual quality.
+2. Professional user experience.
+3. Rich but purposeful motion design.
+4. Accurate MYF information.
+5. Fully functional navigation and CTA.
+6. Reliable Tally and WhatsApp integration.
+7. Excellent responsive experience.
+8. Clean and maintainable code.
+9. Deployment readiness.
+
+Bangun website ini seolah-olah merupakan digital flagship event sebuah festival kepemudaan berskala nasional.
+
+Jangan membuatnya terlihat seperti website tugas sekolah.
+
+Buat website MYF menjadi pengalaman digital yang memiliki karakter, identitas, dan kualitas visual yang benar-benar memorable.
+
+**ONE FESTIVAL. ONE MOVEMENT. A MILLION POSSIBILITIES.**
+
+**MUHAMMADIYAH YOUTH FESTIVAL 2027.**

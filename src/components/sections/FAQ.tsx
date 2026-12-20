@@ -1,0 +1,107 @@
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
+import { FAQ_ITEMS } from '../../data/faq';
+import { AnimatedSection } from '../shared/AnimatedSection';
+import { SectionHeading } from '../ui/SectionHeading';
+
+export function FAQ() {
+  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+
+  const toggleItem = (id: string) => {
+    setOpenId((current) => (current === id ? null : id));
+  };
+
+  return (
+    <section id="faq" className="bg-[#F5F0FC] text-[#1E1148] py-20 sm:py-28 lg:py-32">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Sticky Editorial Intro */}
+          <AnimatedSection className="lg:col-span-4 lg:sticky lg:top-28">
+            <SectionHeading
+              index="06"
+              eyebrow="Pusat Informasi"
+              title="Frequently Asked Questions."
+              subtitle="Jawaban ringkas seputar pelaksanaan, komposisi kontingen, mekanisme Tally, dan konfirmasi verifikasi panitia."
+              theme="light"
+            />
+
+            <div className="mt-8 pt-6 border-t border-[#2D1B69]/15">
+              <p className="text-sm font-semibold text-[#1E1148]">Masih memiliki pertanyaan lain?</p>
+              <p className="mt-1.5 text-sm text-[#4A3870] leading-relaxed">
+                Hubungi narahubung resmi OPDIM VISTARA 2026–2027 untuk klarifikasi detail proposal.
+              </p>
+              <a
+                href="#contact"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#2D1B69] hover:text-[#6B3FA0] transition-colors"
+              >
+                <span>Hubungi Panitia</span>
+                <ArrowRight className="w-4 h-4 text-[#A68632]" />
+              </a>
+            </div>
+          </AnimatedSection>
+
+          {/* Right Interactive Accordion */}
+          <AnimatedSection delay={0.08} className="lg:col-span-8">
+            <div className="border-t border-[#2D1B69]/16 divide-y divide-[#2D1B69]/14">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openId === item.id;
+                const panelId = `${item.id}-panel`;
+
+                return (
+                  <div key={item.id} className="py-1">
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(item.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="w-full py-5 sm:py-6 flex items-start justify-between gap-4 text-left group cursor-pointer"
+                    >
+                      <span className="flex items-baseline gap-3.5 pr-2">
+                        <span className="font-mono tabular-nums text-xs font-semibold text-[#A68632] shrink-0">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-base sm:text-lg font-bold text-[#1E1148] group-hover:text-[#6B3FA0] transition-colors">
+                          {item.question}
+                        </span>
+                      </span>
+
+                      <span
+                        aria-hidden="true"
+                        className={`mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                          isOpen
+                            ? 'border-[#2D1B69] bg-[#2D1B69] text-[#E2C675] rotate-180'
+                            : 'border-[#2D1B69]/20 text-[#2D1B69] group-hover:border-[#2D1B69]/50'
+                        }`}
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={panelId}
+                          role="region"
+                          initial={{ opacity: 0, y: -6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                          className="pb-6 pl-8 sm:pl-9 pr-4 sm:pr-10"
+                        >
+                          <p className="text-sm sm:text-base text-[#4A3870] leading-[1.72]">
+                            {item.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </AnimatedSection>
+        </div>
+      </div>
+    </section>
+  );
+}
