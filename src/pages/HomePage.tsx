@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { Hero } from '../components/sections/Hero';
@@ -11,14 +11,15 @@ import { Awards } from '../components/sections/Awards';
 import { FAQ } from '../components/sections/FAQ';
 import { FinalCTA } from '../components/sections/FinalCTA';
 import { Contact } from '../components/sections/Contact';
+import { SeoHead } from '../components/shared/SeoHead';
 
 export function HomePage() {
-  useEffect(() => {
-    document.title = 'Muhammadiyah Youth Festival 2027 | Official Website';
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-[#170C3B]">
+      <SeoHead
+        title="Muhammadiyah Youth Festival 2027 | Official Website"
+        description="Daftar Muhammadiyah Youth Festival (MYF) 2027 pada Sabtu, 23 Januari 2027 di MA Muhammadiyah Unggulan Kota Gorontalo. Lomba PBB, Tari & Yel-Yel resmi OPDIM VISTARA."
+      />
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />

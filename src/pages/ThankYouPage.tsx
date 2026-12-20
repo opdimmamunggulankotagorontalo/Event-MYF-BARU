@@ -18,6 +18,7 @@ import {
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { OfficialBrandLockup, VistaraMascot } from '../components/ui/BrandEmblem';
+import { SeoHead } from '../components/shared/SeoHead';
 
 const CONFIRMATION_STEPS = [
   {
@@ -43,7 +44,6 @@ export function ThankYouPage() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    document.title = 'Formulir Berhasil Dikirim | Muhammadiyah Youth Festival 2027';
     window.scrollTo(0, 0);
   }, []);
 
@@ -69,6 +69,11 @@ export function ThankYouPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#170C3B] text-[#F5F0FC]">
+      <SeoHead
+        title="Konfirmasi Pendaftaran | Muhammadiyah Youth Festival 2027"
+        description="Langkah lanjutan konfirmasi pendaftaran kontingen dan pengiriman bukti pembayaran Muhammadiyah Youth Festival 2027 melalui WhatsApp resmi panitia OPDIM VISTARA."
+        robots="noindex, follow"
+      />
       <Navbar />
 
       <main id="main-content" className="relative flex-1 overflow-hidden pt-24 pb-16 sm:pt-36 sm:pb-28">
