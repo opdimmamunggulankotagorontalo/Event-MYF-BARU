@@ -8,7 +8,7 @@ export function Awards() {
   return (
     <section
       id="awards"
-      className="bg-[#1F114C] text-[#F5F0FC] py-20 sm:py-28 border-y border-white/10"
+      className="bg-[#1F114C] text-[#F5F0FC] py-16 sm:py-28 border-y border-white/10"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <AnimatedSection>

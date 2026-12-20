@@ -11,7 +11,7 @@ export function Requirements() {
   return (
     <section
       id="requirements"
-      className="bg-[#1A0F42] text-[#F5F0FC] py-20 sm:py-28 lg:py-32 border-y border-white/10"
+      className="bg-[#1A0F42] text-[#F5F0FC] py-16 sm:py-28 lg:py-32 border-y border-white/10"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
@@ -24,22 +24,29 @@ export function Requirements() {
           />
         </AnimatedSection>
 
-        {/* Official Participation Target Grid: 15-20 Invited / 15 Target / 12 per Madrasah / 180 Total */}
-        <AnimatedSection delay={0.08} className="mt-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/12 rounded-xl border border-white/14 bg-[#24145A]/80">
+        {/* Official Participation Target Grid: 2x2 Bento on Mobile, 4-Col Row on Desktop */}
+        <AnimatedSection delay={0.08} className="mt-10 sm:mt-14">
+          <div className="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-white/14 bg-[#24145A]/80 overflow-hidden">
             {PARTICIPATION_SUMMARY.map((metric, idx) => (
-              <div key={metric.label} className="p-6 sm:p-7">
+              <div
+                key={metric.label}
+                className={`p-4 sm:p-7 border-white/12 ${
+                  idx % 2 === 0 ? 'border-r' : 'lg:border-r'
+                } ${idx < 2 ? 'border-b lg:border-b-0' : ''} ${
+                  idx === 3 ? 'lg:border-r-0' : ''
+                }`}
+              >
                 <p
-                  className={`font-mono tabular-nums text-4xl sm:text-5xl font-bold tracking-tight ${
+                  className={`font-mono tabular-nums text-3xl sm:text-5xl font-bold tracking-tight ${
                     idx === 2 ? 'text-[#E2C675]' : 'text-white'
                   }`}
                 >
                   {metric.value}
                 </p>
-                <p className="mt-3 text-xs sm:text-sm font-bold tracking-[0.06em] text-white uppercase">
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm font-bold tracking-[0.04em] text-white uppercase leading-snug">
                   {metric.label}
                 </p>
-                <p className="mt-2 text-xs sm:text-sm text-[#CFC0E8] leading-relaxed">
+                <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[#CFC0E8] leading-relaxed">
                   {metric.detail}
                 </p>
               </div>
@@ -163,7 +170,7 @@ export function Requirements() {
               12 peserta (6 putra &amp; 6 putri) sebelum mengisi formulir.
             </p>
           </div>
-          <RegisterAction label="Daftar Sekarang" variant="gold" />
+          <RegisterAction label="Daftar Sekarang" variant="gold" className="w-full md:w-auto" />
         </AnimatedSection>
       </div>
     </section>

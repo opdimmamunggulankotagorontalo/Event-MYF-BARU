@@ -180,7 +180,6 @@ Pengaturan redirect dilakukan di dashboard akun Tally Anda (tidak dapat diubah o
 ## Catatan Konfirmasi Lanjutan Panitia
 
 Informasi berikut mengacu penuh pada Proposal Resmi MYF 2027 dan menunggu konfirmasi lanjutan panitia sebelum dipublikasikan secara spesifik:
-- URL Formulir Tally (`VITE_TALLY_FORM_URL` atau `src/config/site.ts`)
 - Rekening tujuan pembayaran resmi biaya pendaftaran **Rp250.000 per madrasah** (terpisah dari rekening donasi OPDIM)
 - Ketentuan teknis/juknis pelaksanaan & kriteria penilaian cabang PBB, Tari, dan Yel-Yel serta pembagian kuota 12 peserta per cabang
 - Batas akhir pendaftaran dan jadwal technical meeting (jika ditetapkan)
@@ -189,7 +188,7 @@ Informasi berikut mengacu penuh pada Proposal Resmi MYF 2027 dan menunggu konfir
 
 ## Checklist Konfigurasi Manual Panitia
 
-- [ ] URL formulir Tally sudah dimasukkan.
+- [x] URL formulir Tally sudah dimasukkan (`https://tally.so/r/1WKoz4`).
 - [x] Dua nomor WhatsApp narahubung resmi sudah dimasukkan (`Selvianingsih Salilama, S.Pd.` & `Rafael Ahmad Baihaqih Djafara`).
 - [x] Pesan konfirmasi WhatsApp sudah disesuaikan dengan format resmi.
 - [ ] Tally Redirect on completion sudah diarahkan ke `/thank-you`.

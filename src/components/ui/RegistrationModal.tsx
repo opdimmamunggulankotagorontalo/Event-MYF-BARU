@@ -15,12 +15,17 @@ export function RegistrationModal() {
   useEffect(() => {
     if (modalState.type === 'closed') return;
     setCopied(false);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeModal();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [modalState, closeModal]);
 
   const messageText =
@@ -61,13 +66,13 @@ export function RegistrationModal() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-lg rounded-xl bg-[#20124D] border border-white/15 p-6 sm:p-8 text-[#F5F0FC] shadow-2xl"
+            className="relative z-10 w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-xl bg-[#20124D] border border-white/15 p-5 sm:p-8 text-[#F5F0FC] shadow-2xl"
           >
             <button
               type="button"
               onClick={closeModal}
               aria-label="Tutup dialog"
-              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#B99AE1] hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              className="absolute right-3 top-3 sm:right-4 sm:top-4 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#B99AE1] hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -108,7 +113,7 @@ export function RegistrationModal() {
                   <Link
                     to="/thank-you"
                     onClick={closeModal}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A84C] px-5 py-3 text-sm font-semibold text-[#170C38] hover:bg-[#D9B95E] transition-colors whitespace-nowrap"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A84C] px-5 py-3 text-sm font-semibold text-[#170C38] hover:bg-[#D9B95E] transition-colors whitespace-nowrap"
                   >
                     <span>Lihat Halaman Konfirmasi</span>
                     <ArrowRight className="w-4 h-4" />
@@ -116,7 +121,7 @@ export function RegistrationModal() {
                   <a
                     href="#contact"
                     onClick={closeModal}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors whitespace-nowrap"
                   >
                     <span>Hubungi Panitia</span>
                   </a>
@@ -150,7 +155,7 @@ export function RegistrationModal() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A84C] px-5 py-3 text-sm font-semibold text-[#170C38] hover:bg-[#D9B95E] transition-colors cursor-pointer whitespace-nowrap"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg bg-[#C9A84C] px-5 py-3 text-sm font-semibold text-[#170C38] hover:bg-[#D9B95E] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {copied ? (
                       <>
@@ -167,7 +172,7 @@ export function RegistrationModal() {
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="inline-flex items-center justify-center rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
+                    className="min-h-[48px] inline-flex items-center justify-center rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Tutup
                   </button>

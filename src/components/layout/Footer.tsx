@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { OFFICIAL_CONTACTS, SITE_CONFIG, getWhatsAppUrl } from '../../config/site';
-import { BrandEmblem } from '../ui/BrandEmblem';
+import { BrandEmblem, OfficialBrandLockup } from '../ui/BrandEmblem';
 
 export function Footer() {
   const location = useLocation();
@@ -37,19 +37,23 @@ export function Footer() {
             <p className="text-xs text-[#CFC0E8]">
               {SITE_CONFIG.eventDateDisplay} · {SITE_CONFIG.eventHoursDisplay}
             </p>
+
+            <div className="pt-2">
+              <OfficialBrandLockup theme="dark" size="md" />
+            </div>
           </div>
 
           {/* Navigation Mirror */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-wider text-[#E2C675] mb-4">
+            <h3 className="text-xs font-semibold tracking-wider text-[#E2C675] mb-3.5">
               Navigasi
             </h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1 text-sm">
               {SITE_CONFIG.navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={resolveHref(link.href)}
-                    className="text-[#CFC0E8] hover:text-white transition-colors"
+                    className="inline-flex min-h-[40px] items-center text-[#CFC0E8] hover:text-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -58,7 +62,7 @@ export function Footer() {
               <li>
                 <a
                   href={resolveHref('#awards')}
-                  className="text-[#CFC0E8] hover:text-white transition-colors"
+                  className="inline-flex min-h-[40px] items-center text-[#CFC0E8] hover:text-white transition-colors"
                 >
                   Penghargaan
                 </a>
@@ -66,7 +70,7 @@ export function Footer() {
               <li>
                 <Link
                   to="/thank-you"
-                  className="text-[#CFC0E8] hover:text-white transition-colors"
+                  className="inline-flex min-h-[40px] items-center text-[#CFC0E8] hover:text-white transition-colors"
                 >
                   Halaman Konfirmasi
                 </Link>
@@ -76,17 +80,17 @@ export function Footer() {
 
           {/* Official Contacts & Location */}
           <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold tracking-wider text-[#E2C675] mb-4">
+            <h3 className="text-xs font-semibold tracking-wider text-[#E2C675] mb-3.5">
               Narahubung Resmi &amp; Lokasi
             </h3>
-            <ul className="space-y-3 text-sm text-[#CFC0E8]">
+            <ul className="space-y-2.5 text-sm text-[#CFC0E8]">
               {OFFICIAL_CONTACTS.map((contact) => (
                 <li key={contact.id}>
                   <a
                     href={getWhatsAppUrl(undefined, contact.whatsappNumber)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex flex-col hover:text-white transition-colors"
+                    className="group inline-flex min-h-[44px] flex-col justify-center hover:text-white transition-colors"
                   >
                     <span className="font-medium text-white group-hover:text-[#E2C675] transition-colors">
                       {contact.name}
@@ -106,7 +110,7 @@ export function Footer() {
                     href={SITE_CONFIG.contact.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-white hover:text-[#E2C675] transition-colors"
+                    className="inline-flex min-h-[44px] items-center gap-1 text-white hover:text-[#E2C675] transition-colors"
                   >
                     <span>Instagram Resmi</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />

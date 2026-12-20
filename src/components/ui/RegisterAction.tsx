@@ -19,11 +19,11 @@ export function RegisterAction({
   const { openTallyFallback } = useActionModal();
 
   const variantClasses = {
-    gold: 'bg-[#C9A84C] text-[#170C38] hover:bg-[#D9B95E] font-semibold px-6 py-3.5 text-sm sm:text-base shadow-[0_8px_28px_rgba(201,168,76,0.22)] hover:shadow-[0_12px_32px_rgba(201,168,76,0.32)]',
+    gold: 'min-h-[48px] bg-[#C9A84C] text-[#170C38] hover:bg-[#D9B95E] font-semibold px-6 py-3.5 text-sm sm:text-base shadow-[0_8px_28px_rgba(201,168,76,0.22)] hover:shadow-[0_12px_32px_rgba(201,168,76,0.32)]',
     royal:
-      'bg-[#2D1B69] text-[#F5F0FC] hover:bg-[#3B2485] border border-[#C9A84C]/40 font-semibold px-6 py-3.5 text-sm sm:text-base',
+      'min-h-[48px] bg-[#2D1B69] text-[#F5F0FC] hover:bg-[#3B2485] border border-[#C9A84C]/40 font-semibold px-6 py-3.5 text-sm sm:text-base',
     compact:
-      'bg-[#C9A84C] text-[#170C38] hover:bg-[#D9B95E] font-semibold px-4 py-2.5 text-xs sm:text-sm',
+      'min-h-[44px] bg-[#C9A84C] text-[#170C38] hover:bg-[#D9B95E] font-semibold px-4 py-2.5 text-xs sm:text-sm',
   }[variant];
 
   const baseClasses = `group inline-flex items-center justify-center gap-2 rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] ${variantClasses} ${className}`;

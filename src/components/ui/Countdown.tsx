@@ -63,12 +63,12 @@ export function Countdown() {
       {units.map((unit) => (
         <div
           key={unit.label}
-          className="px-2.5 py-4 sm:px-6 sm:py-5 text-center flex flex-col items-center justify-center"
+          className="min-w-0 px-1.5 py-3.5 sm:px-6 sm:py-5 text-center flex flex-col items-center justify-center"
         >
-          <span className="font-mono tabular-nums text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
+          <span className="font-mono tabular-nums text-xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
             {unit.value}
           </span>
-          <span className="mt-1.5 text-[11px] sm:text-xs font-medium text-[#B99AE1]">
+          <span className="mt-1 sm:mt-1.5 text-[11px] sm:text-xs font-medium text-[#B99AE1]">
             {unit.label}
           </span>
         </div>

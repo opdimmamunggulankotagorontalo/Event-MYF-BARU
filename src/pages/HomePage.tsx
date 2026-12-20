@@ -20,7 +20,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#170C3B]">
       <Navbar />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <Hero />
         <About />
         <Competitions />

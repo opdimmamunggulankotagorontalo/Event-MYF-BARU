@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS } from '../../data/faq';
 import { AnimatedSection } from '../shared/AnimatedSection';
 import { SectionHeading } from '../ui/SectionHeading';
@@ -13,9 +13,9 @@ export function FAQ() {
   };
 
   return (
-    <section id="faq" className="bg-[#F5F0FC] text-[#1E1148] py-20 sm:py-28 lg:py-32">
+    <section id="faq" className="bg-[#F5F0FC] text-[#1E1148] py-16 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
           {/* Left Sticky Editorial Intro */}
           <AnimatedSection className="lg:col-span-4 lg:sticky lg:top-28">
             <SectionHeading
@@ -26,17 +26,17 @@ export function FAQ() {
               theme="light"
             />
 
-            <div className="mt-8 pt-6 border-t border-[#2D1B69]/15">
+            <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#2D1B69]/15">
               <p className="text-sm font-semibold text-[#1E1148]">Masih memiliki pertanyaan lain?</p>
               <p className="mt-1.5 text-sm text-[#4A3870] leading-relaxed">
                 Hubungi narahubung resmi OPDIM VISTARA 2026/2027 untuk informasi teknis lebih lanjut.
               </p>
               <a
                 href="#contact"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#2D1B69] hover:text-[#6B3FA0] transition-colors"
+                className="mt-3 min-h-[44px] inline-flex items-center gap-2 text-sm font-bold text-[#2D1B69] hover:text-[#6B3FA0] transition-colors"
               >
                 <span>Hubungi Panitia</span>
-                <ArrowRight className="w-4 h-4 text-[#A68632]" />
+                <ArrowRight className="w-4 h-4 text-[#8A6B1E]" />
               </a>
             </div>
           </AnimatedSection>
@@ -49,26 +49,26 @@ export function FAQ() {
                 const panelId = `${item.id}-panel`;
 
                 return (
-                  <div key={item.id} className="py-1">
+                  <div key={item.id}>
                     <button
                       type="button"
                       onClick={() => toggleItem(item.id)}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      className="w-full py-5 sm:py-6 flex items-start justify-between gap-4 text-left group cursor-pointer"
+                      className="w-full min-h-[56px] py-4 sm:py-5 flex items-center justify-between gap-4 text-left group cursor-pointer"
                     >
-                      <span className="flex items-baseline gap-3.5 pr-2">
-                        <span className="font-mono tabular-nums text-xs font-semibold text-[#A68632] shrink-0">
+                      <span className="flex items-baseline gap-3 sm:gap-3.5 pr-1">
+                        <span className="font-mono tabular-nums text-xs font-semibold text-[#8A6B1E] shrink-0">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
-                        <span className="text-base sm:text-lg font-bold text-[#1E1148] group-hover:text-[#6B3FA0] transition-colors">
+                        <span className="text-[15px] sm:text-lg font-bold text-[#1E1148] group-hover:text-[#6B3FA0] transition-colors leading-snug">
                           {item.question}
                         </span>
                       </span>
 
                       <span
                         aria-hidden="true"
-                        className={`mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                           isOpen
                             ? 'border-[#2D1B69] bg-[#2D1B69] text-[#E2C675] rotate-180'
                             : 'border-[#2D1B69]/20 text-[#2D1B69] group-hover:border-[#2D1B69]/50'
@@ -83,15 +83,17 @@ export function FAQ() {
                         <motion.div
                           id={panelId}
                           role="region"
-                          initial={{ opacity: 0, y: -6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
-                          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                          className="pb-6 pl-8 sm:pl-9 pr-4 sm:pr-10"
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
                         >
-                          <p className="text-sm sm:text-base text-[#4A3870] leading-[1.72]">
-                            {item.answer}
-                          </p>
+                          <div className="pb-5 pl-7 sm:pl-9 pr-2 sm:pr-10">
+                            <p className="text-sm sm:text-base text-[#4A3870] leading-[1.7]">
+                              {item.answer}
+                            </p>
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>

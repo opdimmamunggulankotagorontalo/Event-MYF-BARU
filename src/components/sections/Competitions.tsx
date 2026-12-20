@@ -16,11 +16,18 @@ export function Competitions() {
 
   useEffect(() => {
     if (!selectedBranch) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedBranch(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [selectedBranch]);
 
   const activeBranch =
@@ -29,10 +36,10 @@ export function Competitions() {
   return (
     <section
       id="competitions"
-      className="relative bg-[#1F114C] text-[#F5F0FC] py-20 sm:py-28 lg:py-32 border-y border-white/10"
+      className="relative bg-[#1F114C] text-[#F5F0FC] py-16 sm:py-28 lg:py-32 border-y border-white/10"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6">
           <AnimatedSection>
             <SectionHeading
               index="02"
@@ -50,9 +57,13 @@ export function Competitions() {
           </AnimatedSection>
         </div>
 
-        {/* Interactive Featured Spotlight Switcher (PBB · Tari · Yel-Yel) */}
-        <AnimatedSection delay={0.08} className="mt-12">
-          <div className="flex flex-wrap items-center gap-2 mb-5" role="tablist" aria-label="Pilih sorotan cabang lomba">
+        {/* Interactive Featured Spotlight Switcher — Tablet & Desktop Only (avoids duplicate scroll on mobile) */}
+        <AnimatedSection delay={0.08} className="hidden md:block mt-12">
+          <div
+            className="flex flex-wrap items-center gap-2 mb-5"
+            role="tablist"
+            aria-label="Pilih sorotan cabang lomba"
+          >
             {COMPETITIONS.map((branch) => {
               const isActive = branch.id === activeBranch.id;
               return (
@@ -62,7 +73,7 @@ export function Competitions() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActivePreviewId(branch.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                  className={`min-h-[44px] inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'bg-[#C9A84C] text-[#170C38] shadow-sm'
                       : 'border border-white/15 bg-white/[0.04] text-[#D7C7F0] hover:bg-white/10 hover:text-white'
@@ -77,9 +88,15 @@ export function Competitions() {
 
           <article className="rounded-xl border border-white/14 bg-[#2A1766]/80 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-6 relative min-h-[240px] sm:min-h-[320px] bg-[#160C38] overflow-hidden">
+              <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-[340px] bg-[#160C38] overflow-hidden">
                 <img
                   src={activeBranch.image}
+                  srcSet={activeBranch.imageSrcSet}
+                  sizes="(min-width: 1024px) 580px, 100vw"
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  decoding="async"
                   alt={activeBranch.imageAlt}
                   className="h-full w-full object-cover object-center transition-transform duration-500"
                 />
@@ -97,22 +114,22 @@ export function Competitions() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+              <div className="lg:col-span-6 p-8 lg:p-10 flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#E2C675] mb-3">
                     <Calendar className="w-3.5 h-3.5 shrink-0" />
                     <span>{activeBranch.scheduleBlock}</span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                  <h3 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
                     {activeBranch.name}
                   </h3>
 
-                  <p className="mt-1.5 font-serif italic text-base sm:text-lg text-[#E6DAF8]">
+                  <p className="mt-1.5 font-serif italic text-base lg:text-lg text-[#E6DAF8]">
                     {activeBranch.tagline}
                   </p>
 
-                  <p className="mt-4 text-sm sm:text-base text-[#D7C7F0] leading-relaxed">
+                  <p className="mt-4 text-sm lg:text-base text-[#D7C7F0] leading-relaxed">
                     {activeBranch.shortDescription}
                   </p>
 
@@ -127,7 +144,7 @@ export function Competitions() {
                 </div>
 
                 <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#B99AE1]">
+                  <div className="inline-flex items-center gap-2 text-sm text-[#B99AE1]">
                     <Users className="w-4 h-4 text-[#C9A84C] shrink-0" />
                     <span>12 Peserta per Madrasah</span>
                   </div>
@@ -135,7 +152,7 @@ export function Competitions() {
                   <button
                     type="button"
                     onClick={() => setSelectedBranch(activeBranch)}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#C9A84C]/50 bg-[#C9A84C]/12 px-4 py-2.5 text-sm font-semibold text-[#E2C675] hover:bg-[#C9A84C] hover:text-[#170C38] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+                    className="min-h-[44px] inline-flex items-center gap-2 rounded-lg border border-[#C9A84C]/50 bg-[#C9A84C]/12 px-4 py-2.5 text-sm font-semibold text-[#E2C675] hover:bg-[#C9A84C] hover:text-[#170C38] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <span>Detail Cabang</span>
                     <ArrowRight className="w-4 h-4" />
@@ -147,22 +164,28 @@ export function Competitions() {
         </AnimatedSection>
 
         {/* Three Distinguishable Visual Competition Cards */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-8 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {COMPETITIONS.map((branch, idx) => {
             const isHighlighted = branch.id === activeBranch.id;
             return (
-              <AnimatedSection key={branch.id} delay={0.1 + idx * 0.07} className="h-full">
+              <AnimatedSection key={branch.id} delay={0.08 + idx * 0.06} className="h-full">
                 <article
                   className={`group h-full rounded-xl border transition-all duration-200 overflow-hidden flex flex-col justify-between ${
                     isHighlighted
-                      ? 'border-[#C9A84C]/60 bg-[#2C186C]/85 shadow-[0_12px_36px_rgba(0,0,0,0.22)]'
-                      : 'border-white/14 bg-[#26155E]/75 hover:border-[#C9A84C]/45 hover:-translate-y-0.5'
+                      ? 'border-[#C9A84C]/55 bg-[#2C186C]/85 md:shadow-[0_12px_36px_rgba(0,0,0,0.22)]'
+                      : 'border-white/14 bg-[#26155E]/75 hover:border-[#C9A84C]/45 md:hover:-translate-y-0.5'
                   }`}
                 >
                   <div>
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#160C38]">
                       <img
                         src={branch.image}
+                        srcSet={branch.imageSrcSet}
+                        sizes="(min-width: 768px) 380px, 100vw"
+                        width={1200}
+                        height={675}
+                        loading="lazy"
+                        decoding="async"
                         alt={branch.imageAlt}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
@@ -175,27 +198,27 @@ export function Competitions() {
                       </span>
                     </div>
 
-                    <div className="p-6">
+                    <div className="p-5 sm:p-6">
                       <p className="text-[11px] font-semibold tracking-wider text-[#E2C675] uppercase">
                         {branch.accentLabel}
                       </p>
-                      <h3 className="mt-1.5 text-xl font-bold tracking-tight text-white">
+                      <h3 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-white">
                         {branch.name}
                       </h3>
-                      <p className="mt-2.5 text-sm text-[#D7C7F0] leading-relaxed">
+                      <p className="mt-2 text-sm text-[#D7C7F0] leading-relaxed">
                         {branch.shortDescription}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="px-5 pb-5 pt-3.5 sm:px-6 sm:pb-6 sm:pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-[#B99AE1] font-mono tabular-nums">
                       {branch.scheduleBlock.split('(')[0].trim()}
                     </span>
                     <button
                       type="button"
                       onClick={() => setSelectedBranch(branch)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E2C675] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="min-h-[44px] inline-flex items-center gap-1.5 px-2 -mr-2 text-sm font-semibold text-[#E2C675] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <span>Selengkapnya</span>
                       <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -212,7 +235,7 @@ export function Competitions() {
       <AnimatePresence>
         {selectedBranch && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="competition-modal-title"
@@ -227,15 +250,19 @@ export function Competitions() {
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.98 }}
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl bg-[#20124D] border border-white/15 text-[#F5F0FC] shadow-2xl"
+              className="relative z-10 w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-xl bg-[#20124D] border-t sm:border border-white/15 text-[#F5F0FC] shadow-2xl"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#160C38]">
                 <img
                   src={selectedBranch.image}
+                  srcSet={selectedBranch.imageSrcSet}
+                  sizes="(min-width: 640px) 640px, 100vw"
+                  width={1200}
+                  height={675}
                   alt={selectedBranch.imageAlt}
                   className="h-full w-full object-cover"
                 />
@@ -247,13 +274,13 @@ export function Competitions() {
                   type="button"
                   onClick={() => setSelectedBranch(null)}
                   aria-label="Tutup rincian cabang lomba"
-                  className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#170C38]/80 border border-white/15 text-white hover:bg-[#170C38] transition-colors cursor-pointer"
+                  className="absolute right-3 top-3 sm:right-4 sm:top-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#170C38]/85 border border-white/20 text-white hover:bg-[#170C38] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="p-6 sm:p-8">
+              <div className="p-5 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#E2C675] mb-2">
                   <span className="font-mono tabular-nums">Cabang {selectedBranch.index}</span>
                   <span aria-hidden="true">·</span>
@@ -301,11 +328,11 @@ export function Competitions() {
                   </p>
                 </div>
 
-                <div className="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="mt-7 pt-5 border-t border-white/10 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setSelectedBranch(null)}
-                    className="rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="min-h-[48px] rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     Tutup Rincian
                   </button>

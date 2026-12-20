@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, Calendar, Clock, MapPin } from 'lucide-react';
+import { ArrowDown, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
+import { OfficialBrandLockup, VistaraMascot } from '../ui/BrandEmblem';
 import { RegisterAction } from '../ui/RegisterAction';
 import { Countdown } from '../ui/Countdown';
 
@@ -29,7 +30,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#170C3B] pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      className="relative overflow-hidden bg-[#170C3B] pt-24 pb-14 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
     >
       {/* Atmospheric Royal Purple Radial Lighting */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -103,40 +104,16 @@ export function Hero() {
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
-              className="absolute rounded-full bg-[#E2C675]"
+              className="hidden sm:block absolute rounded-full bg-[#E2C675]"
             />
           ))}
       </div>
 
       {/* Hero Foreground Content */}
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        {/* Presenter & Official Event Coordinates */}
-        <motion.div
-          {...reveal(0)}
-          className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-medium text-[#CFC0E8] mb-8"
-        >
-          <span className="text-[#E2C675] font-bold tracking-[0.12em]">
-            {SITE_CONFIG.presenterLine}
-          </span>
-          <span aria-hidden="true" className="text-white/30">
-            ·
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#C9A84C]" />
-            <span>{SITE_CONFIG.eventDateDisplay}</span>
-          </span>
-          <span aria-hidden="true" className="text-white/30">
-            ·
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-[#C9A84C]" />
-            <span className="font-mono tabular-nums">{SITE_CONFIG.eventHoursDisplay}</span>
-          </span>
-        </motion.div>
-
         {/* Main Monumental Composition */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-          <div className="lg:col-span-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-end">
+          <div className="lg:col-span-7">
             <motion.p
               {...reveal(0.08)}
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.1em] text-[#C9A84C] mb-4 uppercase"
@@ -147,7 +124,7 @@ export function Hero() {
 
             <motion.h1
               {...reveal(0.14)}
-              className="font-extrabold tracking-tight text-white leading-[1.02] text-[clamp(2.4rem,5.8vw,4.65rem)] uppercase"
+              className="font-extrabold tracking-tight text-white leading-[1.04] text-[clamp(1.75rem,7vw,4.35rem)] uppercase"
             >
               <span className="block">Muhammadiyah</span>
               <span className="block">Youth Festival</span>
@@ -187,7 +164,7 @@ export function Hero() {
               <RegisterAction label="Daftar Sekarang" variant="gold" />
               <a
                 href="#about"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm sm:text-base font-medium text-[#F5F0FC] hover:bg-white/10 hover:border-white/35 transition-all duration-200 whitespace-nowrap shrink-0"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm sm:text-base font-medium text-[#F5F0FC] hover:bg-white/10 hover:border-white/35 transition-all duration-200 whitespace-nowrap shrink-0"
               >
                 <span>Pelajari Festival</span>
                 <ArrowDown className="w-4 h-4 text-[#C9A84C]" />
@@ -195,35 +172,52 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Editorial Summary Column (Official Figures) */}
+          {/* Right Editorial Summary Column (Official Brand Assets & Figures) */}
           <motion.div
             {...reveal(0.32)}
-            className="lg:col-span-4 lg:pb-1 border-t lg:border-t-0 lg:border-l border-white/12 pt-6 lg:pt-0 lg:pl-8 space-y-5"
+            className="lg:col-span-5 lg:pb-1 border-t lg:border-t-0 lg:border-l border-white/12 pt-6 lg:pt-0 lg:pl-8 space-y-5"
           >
-            <div>
-              <p className="text-xs font-medium text-[#B99AE1]">Penyelenggara Resmi</p>
-              <p className="mt-1 text-sm sm:text-base font-semibold text-white">
-                {SITE_CONFIG.organizer.fullPeriodLabel}
-              </p>
-              <p className="text-xs sm:text-sm text-[#CFC0E8]">
-                {SITE_CONFIG.organizer.institution}
-              </p>
+            <div className="flex items-center justify-between gap-3 sm:gap-4">
+              <div className="min-w-0 space-y-3">
+                <OfficialBrandLockup theme="dark" size="md" priority />
+                <div>
+                  <p className="text-xs font-medium text-[#B99AE1]">Penyelenggara Resmi</p>
+                  <p className="mt-0.5 text-sm sm:text-base font-semibold text-white">
+                    {SITE_CONFIG.organizer.fullPeriodLabel}
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#CFC0E8] leading-snug">
+                    {SITE_CONFIG.organizer.institution}
+                  </p>
+                </div>
+              </div>
+
+              {/* Official Transparent VISTARA Mascot */}
+              <div className="relative shrink-0 self-end">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -m-3 rounded-full bg-[radial-gradient(circle,rgba(132,92,188,0.34)_0%,rgba(201,168,76,0.12)_50%,transparent_75%)] blur-lg"
+                />
+                <VistaraMascot
+                  className="relative h-28 sm:h-36 lg:h-40 w-auto"
+                  priority
+                />
+              </div>
             </div>
 
             <div className="h-px bg-white/10" />
 
-            <div className="grid grid-cols-3 gap-4">
-              <div>
-                <p className="font-mono tabular-nums text-2xl font-bold text-[#E2C675]">15</p>
-                <p className="mt-0.5 text-xs text-[#C4B2E3]">Target Madrasah</p>
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+              <div className="min-w-0">
+                <p className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-[#E2C675]">15</p>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-[#C4B2E3] leading-snug">Target Madrasah</p>
               </div>
-              <div>
-                <p className="font-mono tabular-nums text-2xl font-bold text-white">12</p>
-                <p className="mt-0.5 text-xs text-[#C4B2E3]">Peserta / Sekolah</p>
+              <div className="min-w-0">
+                <p className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-white">12</p>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-[#C4B2E3] leading-snug">Peserta / Sekolah</p>
               </div>
-              <div>
-                <p className="font-mono tabular-nums text-2xl font-bold text-white">03</p>
-                <p className="mt-0.5 text-xs text-[#C4B2E3]">Cabang Lomba</p>
+              <div className="min-w-0">
+                <p className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-white">03</p>
+                <p className="mt-0.5 text-[11px] sm:text-xs text-[#C4B2E3] leading-snug">Cabang Lomba</p>
               </div>
             </div>
 

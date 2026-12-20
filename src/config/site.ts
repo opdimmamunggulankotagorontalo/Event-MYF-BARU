@@ -11,7 +11,9 @@
 
 const env = (import.meta.env ?? {}) as Record<string, string | undefined>;
 
-export const TALLY_FORM_URL: string = (env.VITE_TALLY_FORM_URL || '').trim();
+export const TALLY_FORM_URL: string = (
+  env.VITE_TALLY_FORM_URL || 'https://tally.so/r/1WKoz4'
+).trim();
 export const isTallyConfigured = Boolean(TALLY_FORM_URL && /^https?:\/\//i.test(TALLY_FORM_URL));
 
 export interface OfficialContact {
@@ -147,8 +149,10 @@ export const SITE_CONFIG = {
   contact: {
     contacts: OFFICIAL_CONTACTS,
     whatsappDisplay: OFFICIAL_CONTACTS.map((c) => `${c.name} (${c.phoneDisplay})`).join(' · '),
-    instagramHandle: '@opdim.vistara',
-    instagramUrl: (env.VITE_INSTAGRAM_URL || '').trim(),
+    instagramHandle: '@opdim.mamunggulankotagtlo',
+    instagramUrl: (
+      env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/opdim.mamunggulankotagtlo'
+    ).trim(),
     secretariatAddress: 'Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo',
   },
 

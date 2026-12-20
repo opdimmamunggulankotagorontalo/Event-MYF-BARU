@@ -17,6 +17,7 @@ import {
 } from '../config/site';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { OfficialBrandLockup, VistaraMascot } from '../components/ui/BrandEmblem';
 
 const CONFIRMATION_STEPS = [
   {
@@ -70,7 +71,7 @@ export function ThankYouPage() {
     <div className="min-h-screen flex flex-col bg-[#170C3B] text-[#F5F0FC]">
       <Navbar />
 
-      <main className="relative flex-1 overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <main id="main-content" className="relative flex-1 overflow-hidden pt-24 pb-16 sm:pt-36 sm:pb-28">
         {/* Celebratory Atmospheric Lighting */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-[480px] w-[820px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(107,63,160,0.42)_0%,rgba(201,168,76,0.12)_50%,transparent_75%)] blur-3xl" />
@@ -117,7 +118,7 @@ export function ThankYouPage() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18 }}
-              className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08]"
+              className="text-[clamp(1.65rem,6vw,3rem)] font-extrabold tracking-tight text-white leading-[1.1]"
             >
               FORMULIR BERHASIL DIKIRIM!
             </motion.h1>
@@ -193,7 +194,7 @@ export function ThankYouPage() {
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
                     placeholder="Contoh: MTs Muhammadiyah..."
-                    className="w-full rounded-lg border border-white/15 bg-[#160C38] px-3.5 py-2.5 text-sm text-white placeholder:text-[#8E77B8] focus:border-[#C9A84C] focus:outline-none"
+                    className="w-full min-h-[48px] rounded-lg border border-white/15 bg-[#160C38] px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-[#8E77B8] focus:border-[#C9A84C] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -209,7 +210,7 @@ export function ThankYouPage() {
                     value={contingentLeader}
                     onChange={(e) => setContingentLeader(e.target.value)}
                     placeholder="Nama ketua kontingen"
-                    className="w-full rounded-lg border border-white/15 bg-[#160C38] px-3.5 py-2.5 text-sm text-white placeholder:text-[#8E77B8] focus:border-[#C9A84C] focus:outline-none"
+                    className="w-full min-h-[48px] rounded-lg border border-white/15 bg-[#160C38] px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-[#8E77B8] focus:border-[#C9A84C] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -225,7 +226,7 @@ export function ThankYouPage() {
                     value={mentorName}
                     onChange={(e) => setMentorName(e.target.value)}
                     placeholder="Nama guru/pendamping"
-                    className="w-full rounded-lg border border-white/15 bg-[#160C38] px-3.5 py-2.5 text-sm text-white placeholder:text-[#8E77B8] focus:border-[#C9A84C] focus:outline-none"
+                    className="w-full min-h-[48px] rounded-lg border border-white/15 bg-[#160C38] px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-[#8E77B8] focus:border-[#C9A84C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -233,14 +234,14 @@ export function ThankYouPage() {
 
             {/* Live Prefilled Message Preview */}
             <div className="mt-6 rounded-lg border border-white/10 bg-[#160C38] p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-3 mb-3">
+              <div className="flex items-center justify-between gap-3 mb-2">
                 <span className="text-xs font-medium text-[#B99AE1]">
                   Pratinjau Pesan Konfirmasi WhatsApp
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyMessage}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E2C675] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-2 -mr-2 text-xs font-semibold text-[#E2C675] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {copied ? (
                     <>
@@ -255,6 +256,9 @@ export function ThankYouPage() {
                   )}
                 </button>
               </div>
+              <span className="sr-only" aria-live="polite">
+                {copied ? 'Pesan konfirmasi WhatsApp berhasil disalin' : ''}
+              </span>
               <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm text-[#E5DAFA] leading-relaxed">
                 {prefilledMessage}
               </pre>
@@ -297,15 +301,20 @@ export function ThankYouPage() {
               </div>
             </div>
 
-            {/* Back to Homepage Button */}
-            <div className="mt-5">
+            {/* Back to Homepage Button & Official Organizer Seal */}
+            <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <Link
                 to="/"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+                className="min-h-[48px] inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Kembali ke Beranda</span>
               </Link>
+
+              <div className="flex items-center gap-4 self-center sm:self-auto">
+                <OfficialBrandLockup theme="dark" size="sm" />
+                <VistaraMascot className="h-16 w-auto shrink-0" />
+              </div>
             </div>
 
             {/* Explicit Manual Verification Disclaimer */}

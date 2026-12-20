@@ -6,6 +6,7 @@ import {
   getWhatsAppUrl,
 } from '../../config/site';
 import { AnimatedSection } from '../shared/AnimatedSection';
+import { OfficialBrandLockup } from '../ui/BrandEmblem';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function Contact() {
@@ -21,7 +22,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="bg-[#231356] text-[#F5F0FC] py-20 sm:py-28 border-t border-white/10"
+      className="bg-[#231356] text-[#F5F0FC] py-16 sm:py-28 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -35,6 +36,8 @@ export function Contact() {
             />
 
             <div className="mt-8 space-y-5">
+              <OfficialBrandLockup theme="dark" size="lg" />
+
               <div>
                 <p className="text-xs font-medium text-[#B99AE1]">Organisasi Penyelenggara</p>
                 <p className="mt-1 text-xl sm:text-2xl font-bold text-white leading-snug">
@@ -119,7 +122,7 @@ export function Contact() {
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C9A84C] px-4 py-3 text-sm font-bold text-[#170C38] hover:bg-[#D9B95E] transition-colors whitespace-nowrap"
+                        className="min-h-[48px] inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#C9A84C] px-4 py-3 text-sm font-bold text-[#170C38] hover:bg-[#D9B95E] transition-colors whitespace-nowrap"
                       >
                         <MessageCircle className="w-4 h-4 shrink-0" />
                         <span>Chat WhatsApp</span>

@@ -3,6 +3,7 @@ import { BookOpen, CheckCircle2, Sparkles } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
 import { ABOUT_CONTENT } from '../../data/requirements';
 import { AnimatedSection } from '../shared/AnimatedSection';
+import { OfficialBrandLockup } from '../ui/BrandEmblem';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function About() {
@@ -10,7 +11,7 @@ export function About() {
   const remainingObjectives = ABOUT_CONTENT.objectives.slice(1);
 
   return (
-    <section id="about" className="bg-[#F5F0FC] text-[#1E1148] py-20 sm:py-28 lg:py-32">
+    <section id="about" className="bg-[#F5F0FC] text-[#1E1148] py-16 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         {/* Editorial Asymmetric Intro */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -100,8 +101,8 @@ export function About() {
         </AnimatedSection>
 
         {/* Seven Official Objectives — Editorial Feature + Asymmetric Numbered Grid */}
-        <div className="mt-16 sm:mt-20">
-          <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#2D1B69]/16">
+        <div className="mt-14 sm:mt-20">
+          <AnimatedSection className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 sm:pb-6 border-b border-[#2D1B69]/16">
             <div>
               <p className="text-xs font-semibold tracking-wider text-[#6B3FA0] uppercase">
                 Tujuh Tujuan Resmi Kegiatan
@@ -119,38 +120,38 @@ export function About() {
           {/* Objective 01 — Featured Editorial Banner */}
           <AnimatedSection
             delay={0.05}
-            className="mt-8 rounded-xl border border-[#2D1B69]/15 bg-white/85 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
+            className="mt-6 sm:mt-8 rounded-xl border border-[#2D1B69]/15 bg-white/85 p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-center"
           >
-            <div className="lg:col-span-5 flex items-baseline gap-4">
-              <span className="font-mono tabular-nums text-3xl sm:text-4xl font-bold text-[#A68632]">
+            <div className="lg:col-span-5 flex items-baseline gap-3.5 sm:gap-4">
+              <span className="font-mono tabular-nums text-2xl sm:text-4xl font-bold text-[#8A6B1E]">
                 {leadObjective.index}
               </span>
               <div>
-                <p className="text-xs font-semibold tracking-wide text-[#6B3FA0] uppercase">
+                <p className="text-[11px] sm:text-xs font-semibold tracking-wide text-[#6B3FA0] uppercase">
                   {leadObjective.focusTag}
                 </p>
-                <h4 className="mt-1 text-lg sm:text-xl font-extrabold text-[#1E1148]">
+                <h4 className="mt-1 text-base sm:text-xl font-extrabold text-[#1E1148]">
                   {leadObjective.title}
                 </h4>
               </div>
             </div>
             <div className="lg:col-span-7 lg:border-l lg:border-[#2D1B69]/12 lg:pl-7">
-              <p className="text-sm sm:text-base text-[#4A3870] leading-[1.7]">
+              <p className="text-sm sm:text-base text-[#4A3870] leading-[1.68]">
                 {leadObjective.description}
               </p>
             </div>
           </AnimatedSection>
 
           {/* Objectives 02–07 — Asymmetric Editorial Rows */}
-          <div className="mt-4 divide-y divide-[#2D1B69]/12 border-b border-[#2D1B69]/15">
+          <div className="mt-3 sm:mt-4 divide-y divide-[#2D1B69]/12 border-b border-[#2D1B69]/15">
             {remainingObjectives.map((obj, idx) => (
               <AnimatedSection
                 key={obj.index}
-                delay={0.04 * (idx + 1)}
-                className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline"
+                delay={0.03 * (idx + 1)}
+                className="py-5 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-8 items-baseline"
               >
-                <div className="md:col-span-5 flex items-baseline gap-4">
-                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#A68632] shrink-0">
+                <div className="md:col-span-5 flex items-baseline gap-3.5 sm:gap-4">
+                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#8A6B1E] shrink-0">
                     {obj.index}.
                   </span>
                   <div>
@@ -162,8 +163,8 @@ export function About() {
                     </h4>
                   </div>
                 </div>
-                <div className="md:col-span-7">
-                  <p className="text-sm sm:text-base text-[#4A3870] leading-[1.7] max-w-[65ch]">
+                <div className="md:col-span-7 pl-7 md:pl-0">
+                  <p className="text-sm sm:text-base text-[#4A3870] leading-[1.68] max-w-[65ch]">
                     {obj.description}
                   </p>
                 </div>
@@ -175,20 +176,23 @@ export function About() {
         {/* Organizer Identity Anchor Strip — Clear Distinction Between Event Theme & OPDIM Slogan */}
         <AnimatedSection
           delay={0.12}
-          className="mt-12 rounded-xl bg-[#2D1B69] px-6 py-7 sm:px-9 sm:py-8 text-[#F5F0FC] flex flex-col md:flex-row md:items-center md:justify-between gap-5"
+          className="mt-12 rounded-xl bg-[#2D1B69] px-6 py-7 sm:px-9 sm:py-8 text-[#F5F0FC] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
         >
-          <div>
-            <p className="text-xs font-medium text-[#E2C675] tracking-wide">
-              Penyelenggara Resmi
-            </p>
-            <p className="mt-1 text-lg sm:text-xl font-bold text-white">
-              {SITE_CONFIG.organizer.organization} — {SITE_CONFIG.organizer.period}
-            </p>
-            <p className="mt-0.5 text-sm text-[#CFC0E8]">
-              {SITE_CONFIG.organizer.institution}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <OfficialBrandLockup theme="dark" size="lg" className="shrink-0" />
+            <div>
+              <p className="text-xs font-medium text-[#E2C675] tracking-wide">
+                Penyelenggara Resmi
+              </p>
+              <p className="mt-1 text-lg sm:text-xl font-bold text-white">
+                {SITE_CONFIG.organizer.organization} — {SITE_CONFIG.organizer.period}
+              </p>
+              <p className="mt-0.5 text-sm text-[#CFC0E8]">
+                {SITE_CONFIG.organizer.institution}
+              </p>
+            </div>
           </div>
-          <div className="md:text-right border-t md:border-t-0 pt-4 md:pt-0 border-white/12">
+          <div className="lg:text-right border-t lg:border-t-0 pt-4 lg:pt-0 border-white/12 shrink-0">
             <p className="text-xs text-[#B99AE1]">Slogan OPDIM</p>
             <p className="mt-1 font-serif italic text-lg sm:text-xl text-[#E2C675]">
               &ldquo;{SITE_CONFIG.organizer.slogan}&rdquo;

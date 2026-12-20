@@ -4,16 +4,14 @@
  * 1. PBB (Peraturan Baris-Berbaris)
  * 2. TARI
  * 3. YEL-YEL
- *
- * Catatan keakuratan faktual:
- * Proposal menetapkan 3 cabang lomba dan 12 peserta per madrasah (6 putra & 6 putri),
- * namun tidak merinci pembagian kuota per cabang maupun rubrik penilaian teknis.
- * Detail juknis resmi dikonfirmasi langsung melalui narahubung panitia.
  */
 
-import pbbImage from '../assets/images/myf_competition_pbb_1797742007364.jpg';
-import tariImage from '../assets/images/myf_competition_tari_1797742006432.jpg';
-import yelyelImage from '../assets/images/myf_competition_yelyel_1797742005721.jpg';
+import pbb640 from '../assets/images/myf_pbb_640.webp';
+import pbb1200 from '../assets/images/myf_pbb_1200.webp';
+import tari640 from '../assets/images/myf_tari_640.webp';
+import tari1200 from '../assets/images/myf_tari_1200.webp';
+import yelyel640 from '../assets/images/myf_yelyel_640.webp';
+import yelyel1200 from '../assets/images/myf_yelyel_1200.webp';
 
 export interface CompetitionBranch {
   id: string;
@@ -22,6 +20,7 @@ export interface CompetitionBranch {
   shortName: string;
   tagline: string;
   image: string;
+  imageSrcSet: string;
   imageAlt: string;
   accentLabel: string;
   scheduleBlock: string;
@@ -46,7 +45,8 @@ export const COMPETITIONS: CompetitionBranch[] = [
     name: 'PBB (Peraturan Baris-Berbaris)',
     shortName: 'PBB',
     tagline: 'Disiplin, Ketegasan & Kekompakan Formasi',
-    image: pbbImage,
+    image: pbb1200,
+    imageSrcSet: `${pbb640} 640w, ${pbb1200} 1200w`,
     imageAlt:
       'Ilustrasi tim pelajar madrasah melaksanakan formasi Peraturan Baris-Berbaris (PBB) secara serempak dalam nuansa Muhammadiyah Youth Festival 2027',
     accentLabel: 'Kedisiplinan & Kepemimpinan',
@@ -69,7 +69,8 @@ export const COMPETITIONS: CompetitionBranch[] = [
     name: 'Tari',
     shortName: 'Tari',
     tagline: 'Ekspresi Seni, Kreativitas & Kekayaan Budaya',
-    image: tariImage,
+    image: tari1200,
+    imageSrcSet: `${tari640} 640w, ${tari1200} 1200w`,
     imageAlt:
       'Ilustrasi penampilan seni tari pelajar madrasah di atas panggung Muhammadiyah Youth Festival 2027 dengan tata cahaya ungu dan emas',
     accentLabel: 'Ekspresi Seni & Budaya',
@@ -92,7 +93,8 @@ export const COMPETITIONS: CompetitionBranch[] = [
     name: 'Yel-Yel',
     shortName: 'Yel-Yel',
     tagline: 'Antusiasme, Komunikasi & Identitas Kelompok',
-    image: yelyelImage,
+    image: yelyel1200,
+    imageSrcSet: `${yelyel640} 640w, ${yelyel1200} 1200w`,
     imageAlt:
       'Ilustrasi tim pelajar madrasah menampilkan yel-yel kreatif dengan kekompakan dan semangat tinggi di Muhammadiyah Youth Festival 2027',
     accentLabel: 'Kreativitas & Semangat Tim',
