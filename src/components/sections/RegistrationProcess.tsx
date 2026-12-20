@@ -11,9 +11,9 @@ export function RegistrationProcess() {
         <AnimatedSection>
           <SectionHeading
             index="05"
-            eyebrow="Tahapan Resmi"
-            title="How to Join MYF."
-            subtitle="Lima langkah sistematis dari penelaahan ketentuan hingga status kontingen Anda diverifikasi secara resmi oleh panitia."
+            eyebrow="Alur Pendaftaran"
+            title="Cara Mengikuti MYF 2027."
+            subtitle="Lima langkah terstruktur mulai dari mempelajari ketentuan hingga status kontingen madrasah Anda terverifikasi resmi oleh panitia."
             theme="light"
           />
         </AnimatedSection>

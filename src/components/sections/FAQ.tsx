@@ -19,17 +19,17 @@ export function FAQ() {
           {/* Left Sticky Editorial Intro */}
           <AnimatedSection className="lg:col-span-4 lg:sticky lg:top-28">
             <SectionHeading
-              index="06"
+              index="07"
               eyebrow="Pusat Informasi"
-              title="Frequently Asked Questions."
-              subtitle="Jawaban ringkas seputar pelaksanaan, komposisi kontingen, mekanisme Tally, dan konfirmasi verifikasi panitia."
+              title="Pertanyaan yang Sering Diajukan."
+              subtitle="Jawaban resmi seputar pelaksanaan, sasaran peserta, cabang lomba, biaya pendaftaran, dan mekanisme konfirmasi panitia."
               theme="light"
             />
 
             <div className="mt-8 pt-6 border-t border-[#2D1B69]/15">
               <p className="text-sm font-semibold text-[#1E1148]">Masih memiliki pertanyaan lain?</p>
               <p className="mt-1.5 text-sm text-[#4A3870] leading-relaxed">
-                Hubungi narahubung resmi OPDIM VISTARA 2026–2027 untuk klarifikasi detail proposal.
+                Hubungi narahubung resmi OPDIM VISTARA 2026/2027 untuk informasi teknis lebih lanjut.
               </p>
               <a
                 href="#contact"

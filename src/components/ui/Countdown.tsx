@@ -57,7 +57,7 @@ export function Countdown() {
 
   return (
     <div
-      aria-label="Hitung mundur menuju Muhammadiyah Youth Festival 25 Januari 2027"
+      aria-label="Hitung mundur menuju Muhammadiyah Youth Festival Sabtu, 23 Januari 2027 pukul 07.00 WITA"
       className="grid grid-cols-4 divide-x divide-white/10 rounded-xl border border-white/12 bg-[#1D104A]/80 backdrop-blur-md"
     >
       {units.map((unit) => (

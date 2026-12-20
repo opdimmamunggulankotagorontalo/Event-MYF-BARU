@@ -10,33 +10,31 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import {
+  OFFICIAL_CONTACTS,
   SITE_CONFIG,
   buildWhatsAppConfirmationMessage,
   getWhatsAppUrl,
-  isWhatsAppConfigured,
 } from '../config/site';
-import { useActionModal } from '../context/ActionModalContext';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 
 const CONFIRMATION_STEPS = [
   {
     number: '01',
-    text: 'Klik tombol WhatsApp.',
+    text: 'Pilih salah satu tombol narahubung WhatsApp resmi panitia di bawah.',
   },
   {
     number: '02',
-    text: 'Kirim identitas kontingen dan konfirmasi pendaftaran.',
+    text: 'Periksa pesan konfirmasi identitas kontingen lalu tekan kirim di WhatsApp.',
   },
   {
     number: '03',
-    text: 'Lampirkan bukti pembayaran kepada panitia.',
+    text: 'Lampirkan bukti pembayaran secara manual agar diverifikasi panitia.',
   },
 ];
 
 export function ThankYouPage() {
   const prefersReducedMotion = useReducedMotion();
-  const { openWhatsAppFallback } = useActionModal();
 
   const [schoolName, setSchoolName] = useState('');
   const [contingentLeader, setContingentLeader] = useState('');
@@ -44,7 +42,7 @@ export function ThankYouPage() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    document.title = 'Registration Submitted | Muhammadiyah Youth Festival 2027';
+    document.title = 'Formulir Berhasil Dikirim | Muhammadiyah Youth Festival 2027';
     window.scrollTo(0, 0);
   }, []);
 
@@ -57,8 +55,6 @@ export function ThankYouPage() {
       }),
     [schoolName, contingentLeader, mentorName]
   );
-
-  const whatsappUrl = useMemo(() => getWhatsAppUrl(prefilledMessage), [prefilledMessage]);
 
   const handleCopyMessage = async () => {
     try {
@@ -114,7 +110,7 @@ export function ThankYouPage() {
               transition={{ duration: 0.45, delay: 0.12 }}
               className="text-xs sm:text-sm font-semibold tracking-[0.14em] text-[#C9A84C] mb-3"
             >
-              {SITE_CONFIG.eventName} {SITE_CONFIG.year} · Konfirmasi Pendaftaran
+              {SITE_CONFIG.eventName} {SITE_CONFIG.year} · {SITE_CONFIG.eventDateDisplay}
             </motion.p>
 
             <motion.h1
@@ -123,7 +119,7 @@ export function ThankYouPage() {
               transition={{ duration: 0.55, delay: 0.18 }}
               className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08]"
             >
-              REGISTRATION SUBMITTED!
+              FORMULIR BERHASIL DIKIRIM!
             </motion.h1>
 
             <motion.p
@@ -132,7 +128,7 @@ export function ThankYouPage() {
               transition={{ duration: 0.55, delay: 0.24 }}
               className="mt-4 font-serif italic text-lg sm:text-2xl text-[#E6DAF8]"
             >
-              Terima kasih telah menjadi bagian dari Muhammadiyah Youth Festival 2027.
+              Terima kasih telah mendaftarkan kontingen Anda dalam Muhammadiyah Youth Festival 2027.
             </motion.p>
 
             <motion.p
@@ -141,12 +137,12 @@ export function ThankYouPage() {
               transition={{ duration: 0.55, delay: 0.3 }}
               className="mt-4 text-sm sm:text-base text-[#CFC0E8] leading-relaxed max-w-xl mx-auto"
             >
-              Formulir pendaftaran kontingen Anda telah berhasil dikirim. Satu langkah lagi untuk
-              menyelesaikan proses administrasi.
+              Pengiriman formulir adalah langkah awal pendaftaran. Lanjutkan tahap konfirmasi
+              berikut agar panitia dapat memverifikasi keikutsertaan madrasah Anda.
             </motion.p>
           </div>
 
-          {/* NEXT STEP: CONFIRM YOUR REGISTRATION */}
+          {/* SELESAIKAN KONFIRMASI PENDAFTARAN */}
           <motion.section
             aria-labelledby="next-step-heading"
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
@@ -154,15 +150,16 @@ export function ThankYouPage() {
             transition={{ duration: 0.55, delay: 0.35 }}
             className="mt-10 sm:mt-12 rounded-xl border border-white/15 bg-[#221254]/85 p-6 sm:p-9"
           >
-            <p className="text-xs font-semibold tracking-[0.12em] text-[#E2C675]">
-              NEXT STEP: CONFIRM YOUR REGISTRATION
+            <p className="text-xs font-semibold tracking-[0.12em] text-[#E2C675] uppercase">
+              SELESAIKAN KONFIRMASI PENDAFTARAN
             </p>
             <h2 id="next-step-heading" className="mt-2 text-xl sm:text-2xl font-bold text-white">
               Konfirmasi Pendaftaran &amp; Bukti Pembayaran via WhatsApp
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#D7C7F0] leading-relaxed">
-              Silakan hubungi narahubung resmi panitia melalui WhatsApp untuk melakukan konfirmasi
-              pendaftaran sekaligus mengirimkan bukti pembayaran.
+              Setelah mengirimkan formulir, silakan hubungi salah satu narahubung resmi panitia
+              melalui WhatsApp untuk melakukan konfirmasi pendaftaran dan mengirimkan bukti
+              pembayaran.
             </p>
 
             {/* Three Steps */}
@@ -180,7 +177,7 @@ export function ThankYouPage() {
             {/* Optional Quick-Fill to Personalize Prefilled WhatsApp Message */}
             <div className="mt-7">
               <p className="text-xs font-semibold text-[#CFC0E8] mb-3">
-                Opsional: Lengkapi identitas di bawah agar otomatis terisi pada pesan WhatsApp Anda
+                Opsional: Isi identitas di bawah agar langsung terisi di pesan WhatsApp Anda
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
@@ -195,7 +192,7 @@ export function ThankYouPage() {
                     type="text"
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
-                    placeholder="Contoh: MA Muhammadiyah..."
+                    placeholder="Contoh: MTs Muhammadiyah..."
                     className="w-full rounded-lg border border-white/15 bg-[#160C38] px-3.5 py-2.5 text-sm text-white placeholder:text-[#8E77B8] focus:border-[#C9A84C] focus:outline-none"
                   />
                 </div>
@@ -220,7 +217,7 @@ export function ThankYouPage() {
                     htmlFor="confirm-mentor"
                     className="block text-xs text-[#B99AE1] mb-1.5"
                   >
-                    Nama Pendamping
+                    Nama Guru/Pendamping
                   </label>
                   <input
                     id="confirm-mentor"
@@ -263,37 +260,51 @@ export function ThankYouPage() {
               </pre>
             </div>
 
-            {/* Primary & Secondary Action Buttons */}
-            <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-              {isWhatsAppConfigured && whatsappUrl ? (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#C9A84C] px-6 py-4 text-sm sm:text-base font-bold text-[#170C38] hover:bg-[#D9B95E] transition-all duration-200 shadow-[0_8px_28px_rgba(201,168,76,0.22)] whitespace-nowrap"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  <span>CONFIRM VIA WHATSAPP</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => openWhatsAppFallback(prefilledMessage)}
-                  className="flex-1 inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#C9A84C] px-6 py-4 text-sm sm:text-base font-bold text-[#170C38] hover:bg-[#D9B95E] transition-all duration-200 shadow-[0_8px_28px_rgba(201,168,76,0.22)] cursor-pointer whitespace-nowrap"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  <span>CONFIRM VIA WHATSAPP</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              )}
+            {/* Dual Official Committee WhatsApp Buttons */}
+            <div className="mt-7 space-y-3">
+              <p className="text-xs font-semibold tracking-wide text-[#E2C675] uppercase">
+                Pilih Salah Satu Narahubung Resmi Panitia:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {OFFICIAL_CONTACTS.map((contact) => {
+                  const whatsappHref = getWhatsAppUrl(prefilledMessage, contact.whatsappNumber);
+                  return (
+                    <a
+                      key={contact.id}
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-col justify-between gap-3 rounded-xl border border-[#C9A84C]/55 bg-[#C9A84C] px-5 py-4 text-[#170C38] hover:bg-[#D9B95E] transition-all duration-200 shadow-[0_8px_28px_rgba(201,168,76,0.22)]"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="block text-sm sm:text-base font-extrabold leading-snug">
+                            {contact.name}
+                          </span>
+                          <span className="mt-0.5 block font-mono tabular-nums text-xs font-semibold text-[#2D1B69]">
+                            {contact.phoneDisplay}
+                          </span>
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5" />
+                      </div>
+                      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
+                        <MessageCircle className="w-4 h-4" />
+                        <span>Konfirmasi via WhatsApp</span>
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
 
+            {/* Back to Homepage Button */}
+            <div className="mt-5">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-4 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>BACK TO HOMEPAGE</span>
+                <span>Kembali ke Beranda</span>
               </Link>
             </div>
 
@@ -302,13 +313,13 @@ export function ThankYouPage() {
               <ShieldAlert className="w-4 h-4 text-[#E2C675] shrink-0 mt-0.5" />
               <div className="text-xs sm:text-sm text-[#D7C7F0] leading-relaxed">
                 <p className="font-semibold text-white">
-                  Pendaftaran akan dinyatakan resmi setelah proses pemeriksaan dan verifikasi oleh
-                  panitia.
+                  Pengiriman formulir belum berarti pendaftaran dinyatakan resmi. Pendaftaran akan
+                  dikonfirmasi setelah proses verifikasi oleh panitia.
                 </p>
                 <p className="mt-1 text-xs text-[#B99AE1]">
-                  Catatan: Pesan konfirmasi disiapkan otomatis untuk memudahkan Anda, namun pengiriman
-                  pesan dan lampiran bukti pembayaran tetap dilakukan secara manual di aplikasi
-                  WhatsApp.
+                  Catatan: Pesan konfirmasi disiapkan secara otomatis di tautan WhatsApp untuk
+                  memudahkan Anda, namun Anda tetap perlu menekan tombol kirim dan melampirkan
+                  bukti pembayaran secara manual di aplikasi WhatsApp.
                 </p>
               </div>
             </div>

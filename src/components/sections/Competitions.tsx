@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, CheckCircle2, Info, Users, X } from 'lucide-react';
+import { ArrowRight, Calendar, CheckCircle2, Info, Users, X } from 'lucide-react';
 import {
   COMPETITIONS,
   COMPETITIONS_META,
@@ -12,6 +12,7 @@ import { RegisterAction } from '../ui/RegisterAction';
 
 export function Competitions() {
   const [selectedBranch, setSelectedBranch] = useState<CompetitionBranch | null>(null);
+  const [activePreviewId, setActivePreviewId] = useState<string>(COMPETITIONS[0].id);
 
   useEffect(() => {
     if (!selectedBranch) return;
@@ -22,8 +23,8 @@ export function Competitions() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedBranch]);
 
-  const featuredBranch = COMPETITIONS[0];
-  const secondaryBranches = COMPETITIONS.slice(1);
+  const activeBranch =
+    COMPETITIONS.find((branch) => branch.id === activePreviewId) ?? COMPETITIONS[0];
 
   return (
     <section
@@ -49,152 +50,161 @@ export function Competitions() {
           </AnimatedSection>
         </div>
 
-        {/* Featured Lead Competition Card (Wide Editorial Split) */}
-        <AnimatedSection delay={0.08} className="mt-14">
-          <article className="group rounded-xl border border-white/14 bg-[#2A1766]/80 hover:border-[#C9A84C]/55 transition-all duration-200 overflow-hidden">
+        {/* Interactive Featured Spotlight Switcher (PBB · Tari · Yel-Yel) */}
+        <AnimatedSection delay={0.08} className="mt-12">
+          <div className="flex flex-wrap items-center gap-2 mb-5" role="tablist" aria-label="Pilih sorotan cabang lomba">
+            {COMPETITIONS.map((branch) => {
+              const isActive = branch.id === activeBranch.id;
+              return (
+                <button
+                  key={branch.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActivePreviewId(branch.id)}
+                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#C9A84C] text-[#170C38] shadow-sm'
+                      : 'border border-white/15 bg-white/[0.04] text-[#D7C7F0] hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  <span className="font-mono tabular-nums">{branch.index}</span>
+                  <span>{branch.shortName}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <article className="rounded-xl border border-white/14 bg-[#2A1766]/80 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#E2C675] mb-4">
-                    <span className="font-mono tabular-nums">Cabang {featuredBranch.index}</span>
-                    <span aria-hidden="true" className="text-white/30">
-                      ·
-                    </span>
-                    <span>{featuredBranch.category}</span>
-                    <span aria-hidden="true" className="text-white/30">
-                      ·
-                    </span>
-                    <span className="text-[#CFC0E8]">{featuredBranch.officialStatus}</span>
-                  </div>
-
-                  <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                    {featuredBranch.name}
-                  </h3>
-
-                  <p className="mt-4 text-sm sm:text-base text-[#D7C7F0] leading-relaxed">
-                    {featuredBranch.shortDescription}
-                  </p>
-
-                  <div className="mt-6 pt-5 border-t border-white/10 space-y-2.5">
-                    {featuredBranch.requirements.slice(0, 2).map((req, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-sm text-[#CFC0E8]">
-                        <CheckCircle2 className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
-                        <span>{req}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/10">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#B99AE1]">
-                    <Users className="w-4 h-4 text-[#C9A84C] shrink-0" />
-                    <span>Bagian dari 12 peserta per kontingen</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedBranch(featuredBranch)}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#C9A84C]/50 bg-[#C9A84C]/12 px-4 py-2.5 text-sm font-semibold text-[#E2C675] hover:bg-[#C9A84C] hover:text-[#170C38] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    <span>Informasi Lebih Lanjut</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </button>
+              <div className="lg:col-span-6 relative min-h-[240px] sm:min-h-[320px] bg-[#160C38] overflow-hidden">
+                <img
+                  src={activeBranch.image}
+                  alt={activeBranch.imageAlt}
+                  className="h-full w-full object-cover object-center transition-transform duration-500"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#1A0E42] via-[#1A0E42]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#1A0E42]/20 lg:to-[#2A1766]/90"
+                />
+                <div className="absolute left-5 bottom-5 right-5 flex items-center justify-between gap-3">
+                  <span className="rounded-md border border-[#C9A84C]/50 bg-[#170C38]/85 px-3 py-1 text-xs font-semibold text-[#E2C675] backdrop-blur-sm">
+                    {activeBranch.accentLabel}
+                  </span>
+                  <span className="font-mono tabular-nums text-xs text-[#E5DAFA] bg-[#170C38]/85 px-2.5 py-1 rounded-md border border-white/15">
+                    Cabang {activeBranch.index}
+                  </span>
                 </div>
               </div>
 
-              {/* Architectural Geometric Visual Panel */}
-              <div className="lg:col-span-5 relative bg-gradient-to-br from-[#3B2186] via-[#2D1B69] to-[#1A0E42] p-7 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10 overflow-hidden">
-                <svg
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -bottom-10 w-64 h-64 opacity-25"
-                  viewBox="0 0 240 240"
-                  fill="none"
-                >
-                  <circle cx="120" cy="120" r="108" stroke="#C9A84C" strokeWidth="1" />
-                  <circle
-                    cx="120"
-                    cy="120"
-                    r="76"
-                    stroke="#B99AE1"
-                    strokeWidth="0.9"
-                    strokeDasharray="4 6"
-                  />
-                  <path d="M120 26L182 120L120 214L58 120L120 26Z" stroke="#C9A84C" strokeWidth="1" />
-                </svg>
+              <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#E2C675] mb-3">
+                    <Calendar className="w-3.5 h-3.5 shrink-0" />
+                    <span>{activeBranch.scheduleBlock}</span>
+                  </div>
 
-                <div className="relative z-10">
-                  <span className="font-mono tabular-nums text-5xl sm:text-6xl font-bold text-[#C9A84C]/85">
-                    {featuredBranch.index}
-                  </span>
-                  <p className="mt-3 text-sm font-semibold text-white">Ketentuan Utama</p>
-                  <ul className="mt-3 space-y-2.5 text-xs sm:text-sm text-[#D7C7F0]">
-                    {featuredBranch.keyRules.map((rule, idx) => (
-                      <li key={idx} className="leading-relaxed">
-                        {idx + 1}. {rule}
+                  <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    {activeBranch.name}
+                  </h3>
+
+                  <p className="mt-1.5 font-serif italic text-base sm:text-lg text-[#E6DAF8]">
+                    {activeBranch.tagline}
+                  </p>
+
+                  <p className="mt-4 text-sm sm:text-base text-[#D7C7F0] leading-relaxed">
+                    {activeBranch.shortDescription}
+                  </p>
+
+                  <ul className="mt-5 pt-5 border-t border-white/10 space-y-2.5">
+                    {activeBranch.purposePoints.map((point, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-[#CFC0E8]">
+                        <CheckCircle2 className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
+                        <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <p className="relative z-10 mt-6 text-xs text-[#B99AE1]">
-                  {featuredBranch.participantInfo}
-                </p>
+                <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#B99AE1]">
+                    <Users className="w-4 h-4 text-[#C9A84C] shrink-0" />
+                    <span>12 Peserta per Madrasah</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBranch(activeBranch)}
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#C9A84C]/50 bg-[#C9A84C]/12 px-4 py-2.5 text-sm font-semibold text-[#E2C675] hover:bg-[#C9A84C] hover:text-[#170C38] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <span>Detail Cabang</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           </article>
         </AnimatedSection>
 
-        {/* Secondary Branches Grid (Cabang 02 & Cabang 03) */}
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {secondaryBranches.map((branch, idx) => (
-            <AnimatedSection key={branch.id} delay={0.12 + idx * 0.08} className="h-full">
-              <article className="group h-full rounded-xl border border-white/14 bg-[#26155E]/75 hover:border-[#C9A84C]/55 hover:-translate-y-0.5 transition-all duration-200 p-7 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-4 mb-5">
-                    <div className="flex flex-wrap items-center gap-x-2 text-xs font-medium text-[#E2C675]">
-                      <span className="font-mono tabular-nums">Cabang {branch.index}</span>
-                      <span aria-hidden="true" className="text-white/30">
-                        ·
+        {/* Three Distinguishable Visual Competition Cards */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {COMPETITIONS.map((branch, idx) => {
+            const isHighlighted = branch.id === activeBranch.id;
+            return (
+              <AnimatedSection key={branch.id} delay={0.1 + idx * 0.07} className="h-full">
+                <article
+                  className={`group h-full rounded-xl border transition-all duration-200 overflow-hidden flex flex-col justify-between ${
+                    isHighlighted
+                      ? 'border-[#C9A84C]/60 bg-[#2C186C]/85 shadow-[0_12px_36px_rgba(0,0,0,0.22)]'
+                      : 'border-white/14 bg-[#26155E]/75 hover:border-[#C9A84C]/45 hover:-translate-y-0.5'
+                  }`}
+                >
+                  <div>
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#160C38]">
+                      <img
+                        src={branch.image}
+                        alt={branch.imageAlt}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#26155E] via-transparent to-transparent"
+                      />
+                      <span className="absolute top-3 left-3 font-mono tabular-nums text-xs font-bold text-[#E2C675] bg-[#170C38]/85 border border-[#C9A84C]/40 px-2.5 py-1 rounded-md">
+                        {branch.index}
                       </span>
-                      <span className="text-[#CFC0E8]">{branch.officialStatus}</span>
                     </div>
-                    <span className="font-mono tabular-nums text-2xl font-bold text-[#C9A84C]/60">
-                      {branch.index}
+
+                    <div className="p-6">
+                      <p className="text-[11px] font-semibold tracking-wider text-[#E2C675] uppercase">
+                        {branch.accentLabel}
+                      </p>
+                      <h3 className="mt-1.5 text-xl font-bold tracking-tight text-white">
+                        {branch.name}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-[#D7C7F0] leading-relaxed">
+                        {branch.shortDescription}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                    <span className="text-xs text-[#B99AE1] font-mono tabular-nums">
+                      {branch.scheduleBlock.split('(')[0].trim()}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedBranch(branch)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E2C675] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <span>Selengkapnya</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </button>
                   </div>
-
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                    {branch.name}
-                  </h3>
-
-                  <p className="mt-3 text-sm sm:text-base text-[#D7C7F0] leading-relaxed">
-                    {branch.shortDescription}
-                  </p>
-
-                  <div className="mt-6 pt-5 border-t border-white/10 space-y-2.5">
-                    {branch.requirements.slice(0, 2).map((req, reqIdx) => (
-                      <div key={reqIdx} className="flex items-start gap-2.5 text-sm text-[#CFC0E8]">
-                        <CheckCircle2 className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
-                        <span>{req}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-                  <span className="text-xs text-[#B99AE1]">1 Kontingen · 12 Peserta</span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedBranch(branch)}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#E2C675] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    <span>Informasi Lebih Lanjut</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </article>
-            </AnimatedSection>
-          ))}
+                </article>
+              </AnimatedSection>
+            );
+          })}
         </div>
       </div>
 
@@ -221,49 +231,61 @@ export function Competitions() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl bg-[#20124D] border border-white/15 p-6 sm:p-8 text-[#F5F0FC] shadow-2xl"
+              className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl bg-[#20124D] border border-white/15 text-[#F5F0FC] shadow-2xl"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedBranch(null)}
-                aria-label="Tutup rincian cabang lomba"
-                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#B99AE1] hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="flex items-center gap-2 text-xs font-medium text-[#E2C675] mb-2">
-                <span className="font-mono tabular-nums">Cabang {selectedBranch.index}</span>
-                <span aria-hidden="true">·</span>
-                <span>{selectedBranch.officialStatus}</span>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#160C38]">
+                <img
+                  src={selectedBranch.image}
+                  alt={selectedBranch.imageAlt}
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#20124D] via-[#20124D]/35 to-transparent"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSelectedBranch(null)}
+                  aria-label="Tutup rincian cabang lomba"
+                  className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#170C38]/80 border border-white/15 text-white hover:bg-[#170C38] transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
 
-              <h3
-                id="competition-modal-title"
-                className="text-2xl sm:text-3xl font-extrabold text-white pr-8"
-              >
-                {selectedBranch.name}
-              </h3>
+              <div className="p-6 sm:p-8">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#E2C675] mb-2">
+                  <span className="font-mono tabular-nums">Cabang {selectedBranch.index}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{selectedBranch.accentLabel}</span>
+                </div>
 
-              <p className="mt-4 text-sm sm:text-base text-[#D7C7F0] leading-relaxed">
-                {selectedBranch.fullDescription}
-              </p>
+                <h3
+                  id="competition-modal-title"
+                  className="text-2xl sm:text-3xl font-extrabold text-white"
+                >
+                  {selectedBranch.name}
+                </h3>
 
-              <div className="mt-6 rounded-lg bg-[#160C38] border border-white/10 p-4 flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-[#CFC0E8] leading-relaxed">
-                  {selectedBranch.participantInfo}
+                <p className="mt-3 text-sm sm:text-base text-[#D7C7F0] leading-relaxed">
+                  {selectedBranch.shortDescription}
                 </p>
-              </div>
 
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="text-sm font-bold text-white mb-3">Persyaratan Peserta</h4>
+                <div className="mt-5 rounded-lg bg-[#160C38] border border-white/10 p-4 space-y-1.5">
+                  <p className="text-xs font-semibold text-[#E2C675]">Jadwal Pelaksanaan</p>
+                  <p className="text-sm font-medium text-white">{selectedBranch.scheduleBlock}</p>
+                  <p className="text-xs text-[#CFC0E8] leading-relaxed">
+                    {selectedBranch.proposalSummary}
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <h4 className="text-sm font-bold text-white mb-3">Tujuan Pembinaan Cabang</h4>
                   <ul className="space-y-2.5">
-                    {selectedBranch.requirements.map((item, idx) => (
+                    {selectedBranch.purposePoints.map((item, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-[#D7C7F0] leading-relaxed"
+                        className="flex items-start gap-2.5 text-xs sm:text-sm text-[#D7C7F0] leading-relaxed"
                       >
                         <CheckCircle2 className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
                         <span>{item}</span>
@@ -272,33 +294,23 @@ export function Competitions() {
                   </ul>
                 </div>
 
-                <div>
-                  <h4 className="text-sm font-bold text-white mb-3">Ketentuan Utama</h4>
-                  <ul className="space-y-2.5">
-                    {selectedBranch.keyRules.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-[#D7C7F0] leading-relaxed"
-                      >
-                        <span className="font-mono tabular-nums text-xs text-[#E2C675] mt-0.5">
-                          0{idx + 1}.
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="mt-6 rounded-lg border border-[#C9A84C]/30 bg-[#1B0F45] p-4 flex items-start gap-3">
+                  <Info className="w-4 h-4 text-[#E2C675] shrink-0 mt-0.5" />
+                  <p className="text-xs sm:text-sm text-[#CFC0E8] leading-relaxed">
+                    {selectedBranch.confirmationNote}
+                  </p>
                 </div>
-              </div>
 
-              <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setSelectedBranch(null)}
-                  className="rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
-                >
-                  Tutup Rincian
-                </button>
-                <RegisterAction label="Daftar Sekarang" variant="gold" />
+                <div className="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBranch(null)}
+                    className="rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    Tutup Rincian
+                  </button>
+                  <RegisterAction label="Daftar Sekarang" variant="gold" />
+                </div>
               </div>
             </motion.div>
           </div>

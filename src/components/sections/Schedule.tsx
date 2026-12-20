@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, Clock, MapPin } from 'lucide-react';
+import { Calendar, Clock, Users } from 'lucide-react';
 import {
   SCHEDULE_ITEMS,
   SCHEDULE_META,
@@ -24,19 +24,23 @@ export function Schedule() {
           <AnimatedSection>
             <SectionHeading
               index="03"
-              eyebrow="Rundown Kegiatan"
+              eyebrow="Rundown Resmi"
               title={SCHEDULE_META.sectionTitle}
               subtitle={SCHEDULE_META.subtitle}
               theme="light"
             />
           </AnimatedSection>
 
-          <AnimatedSection delay={0.1} className="flex flex-col sm:items-start lg:items-end gap-3">
+          <AnimatedSection delay={0.1} className="flex flex-col sm:items-start lg:items-end gap-2">
             <div className="inline-flex items-center gap-2 text-sm font-bold text-[#2D1B69]">
               <Calendar className="w-4 h-4 text-[#A68632]" />
-              <span>{SCHEDULE_META.eventDate}</span>
+              <span>
+                {SCHEDULE_META.eventDate} · {SCHEDULE_META.eventHours}
+              </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#5B4785]">{SCHEDULE_META.timezoneNote}</p>
+            <p className="text-xs sm:text-sm text-[#5B4785] lg:text-right">
+              {SCHEDULE_META.timezoneNote}
+            </p>
           </AnimatedSection>
         </div>
 
@@ -77,12 +81,12 @@ export function Schedule() {
             className="absolute left-4 top-2 bottom-2 w-px bg-[#2D1B69]/18 lg:left-[33.333%]"
           />
 
-          <div className="space-y-8 sm:space-y-10">
+          <div className="space-y-7 sm:space-y-9">
             {filteredItems.map((item, idx) => (
               <AnimatedSection
                 key={item.id}
-                delay={idx * 0.05}
-                className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 pl-12 lg:pl-0"
+                delay={idx * 0.04}
+                className="relative grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-8 pl-12 lg:pl-0"
               >
                 {/* Node Marker */}
                 <div
@@ -94,11 +98,11 @@ export function Schedule() {
 
                 {/* Left Column (Time & Phase) */}
                 <div className="lg:col-span-4 lg:pr-10 lg:text-right pt-0.5">
-                  <div className="inline-flex lg:flex lg:justify-end items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#6B3FA0]">
+                  <div className="inline-flex lg:flex lg:justify-end items-center gap-1.5 text-sm font-bold text-[#2D1B69]">
                     <Clock className="w-3.5 h-3.5 text-[#A68632] shrink-0" />
                     <span className="font-mono tabular-nums">{item.time}</span>
                   </div>
-                  <p className="mt-1 text-xs font-medium text-[#695591]">{item.phaseLabel}</p>
+                  <p className="mt-1 text-xs font-medium text-[#6B3FA0]">{item.phaseLabel}</p>
                 </div>
 
                 {/* Right Column (Agenda Details) */}
@@ -106,12 +110,12 @@ export function Schedule() {
                   <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1E1148]">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm sm:text-base text-[#4A3870] leading-relaxed max-w-[65ch]">
+                  <p className="mt-2 text-sm sm:text-base text-[#4A3870] leading-relaxed max-w-[65ch]">
                     {item.description}
                   </p>
-                  <div className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#6B3FA0]">
-                    <MapPin className="w-3.5 h-3.5 text-[#A68632]" />
-                    <span>{item.location}</span>
+                  <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#6B3FA0]">
+                    <Users className="w-3.5 h-3.5 text-[#A68632]" />
+                    <span>{item.participants}</span>
                   </div>
                 </div>
               </AnimatedSection>

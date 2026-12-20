@@ -1,26 +1,58 @@
 /**
  * Konfigurasi Terpusat Website Resmi Muhammadiyah Youth Festival (MYF) 2027
+ * Sumber kebenaran tunggal mengacu pada Proposal Kegiatan Resmi MYF 2027.
  *
- * PANDUAN PEMBARUAN CEPAT PANITIA:
- * 1. TALLY_FORM_URL: Isi dengan URL formulir Tally resmi (contoh: "https://tally.so/r/wXXXX")
- *    atau atur melalui environment variable VITE_TALLY_FORM_URL di Vercel.
- * 2. WHATSAPP_NUMBER: Isi nomor WhatsApp narahubung resmi format internasional tanpa "+"
- *    atau "0" di depan (contoh: "6281234567890").
- * 3. WHATSAPP_DISPLAY_NUMBER: Isi nomor yang ditampilkan ke pengunjung
- *    (contoh: "+62 812-3456-7890").
- * 4. Pastikan di dashboard Tally, fitur "Redirect on completion" diarahkan ke:
- *    https://myf.my.id/thank-you
+ * CATATAN KONFIGURASI TALLY:
+ * - TALLY_FORM_URL: Atur melalui VITE_TALLY_FORM_URL di environment variable
+ *   atau isi langsung di bawah bila perlu.
+ * - Di dashboard Tally, pastikan "Redirect on completion" diarahkan ke:
+ *   https://myf.my.id/thank-you
  */
 
-const env = import.meta.env;
+const env = (import.meta.env ?? {}) as Record<string, string | undefined>;
 
 export const TALLY_FORM_URL: string = (env.VITE_TALLY_FORM_URL || '').trim();
-export const WHATSAPP_NUMBER: string = (env.VITE_WHATSAPP_NUMBER || '').trim().replace(/[^0-9]/g, '');
-export const WHATSAPP_DISPLAY_NUMBER: string =
-  (env.VITE_WHATSAPP_DISPLAY_NUMBER || '').trim() || '[Menunggu Nomor Narahubung Resmi]';
-
 export const isTallyConfigured = Boolean(TALLY_FORM_URL && /^https?:\/\//i.test(TALLY_FORM_URL));
-export const isWhatsAppConfigured = Boolean(WHATSAPP_NUMBER && WHATSAPP_NUMBER.length >= 10);
+
+export interface OfficialContact {
+  id: string;
+  name: string;
+  role: string;
+  phoneDisplay: string;
+  whatsappNumber: string;
+  whatsappBaseUrl: string;
+}
+
+/**
+ * Dua narahubung resmi panitia sesuai Proposal Kegiatan MYF 2027.
+ */
+export const OFFICIAL_CONTACTS: OfficialContact[] = [
+  {
+    id: 'selvianingsih',
+    name: 'Selvianingsih Salilama, S.Pd.',
+    role: 'Narahubung Resmi Panitia MYF 2027',
+    phoneDisplay: '+62 853-9462-4668',
+    whatsappNumber: '6285394624668',
+    whatsappBaseUrl: 'https://wa.me/6285394624668',
+  },
+  {
+    id: 'rafael',
+    name: 'Rafael Ahmad Baihaqih Djafara',
+    role: 'Narahubung Resmi Panitia MYF 2027',
+    phoneDisplay: '+62 838-5035-9403',
+    whatsappNumber: '6283850359403',
+    whatsappBaseUrl: 'https://wa.me/6283850359403',
+  },
+];
+
+export const WHATSAPP_NUMBER: string =
+  (env.VITE_WHATSAPP_NUMBER || OFFICIAL_CONTACTS[0].whatsappNumber).trim().replace(/[^0-9]/g, '');
+export const WHATSAPP_DISPLAY_NUMBER: string =
+  (env.VITE_WHATSAPP_DISPLAY_NUMBER || OFFICIAL_CONTACTS[0].phoneDisplay).trim();
+
+export const isWhatsAppConfigured = Boolean(
+  OFFICIAL_CONTACTS.length > 0 && WHATSAPP_NUMBER.length >= 10
+);
 
 export interface WhatsAppConfirmationDetails {
   schoolName?: string;
@@ -41,17 +73,17 @@ export function buildWhatsAppConfirmationMessage(details?: WhatsAppConfirmationD
     '',
     'Halo, Panitia Muhammadiyah Youth Festival 2027.',
     '',
-    'Saya ingin melakukan konfirmasi pendaftaran kontingen dengan data berikut:',
+    'Saya ingin melakukan konfirmasi pendaftaran kontingen.',
     '',
     `Nama Sekolah/Madrasah: ${school}`,
     `Nama Ketua Kontingen: ${leader}`,
-    `Nama Pendamping: ${mentor}`,
+    `Nama Guru/Pendamping: ${mentor}`,
     '',
     'Saya telah mengisi formulir pendaftaran MYF melalui website resmi.',
     '',
-    'Saya juga akan melampirkan bukti pembayaran melalui pesan ini.',
+    'Mohon informasi lebih lanjut mengenai proses konfirmasi pembayaran.',
     '',
-    'Mohon bantuan panitia untuk melakukan verifikasi pendaftaran kami.',
+    'Saya juga akan melampirkan bukti pembayaran melalui pesan ini.',
     '',
     'Terima kasih.',
     '',
@@ -60,62 +92,82 @@ export function buildWhatsAppConfirmationMessage(details?: WhatsAppConfirmationD
 }
 
 /**
- * Menghasilkan URL wa.me ter-encode untuk konfirmasi pendaftaran atau pertanyaan umum.
+ * Menghasilkan URL wa.me ter-encode untuk narahubung spesifik atau narahubung utama.
  */
-export function getWhatsAppUrl(customMessage?: string): string | null {
-  if (!isWhatsAppConfigured) return null;
+export function getWhatsAppUrl(customMessage?: string, whatsappNumber?: string): string {
+  const targetNumber = (whatsappNumber || WHATSAPP_NUMBER).replace(/[^0-9]/g, '');
   const text = customMessage ?? buildWhatsAppConfirmationMessage();
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${targetNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export const SITE_CONFIG = {
   eventName: 'Muhammadiyah Youth Festival',
   shortName: 'MYF 2027',
   year: '2027',
-  theme: 'Satu Jiwa, Satu Gerakan, Sejuta Prestasi.',
-  heroKicker: 'Prestasi Sebagai Gerakan.',
-  presenterLine: 'OPDIM VISTARA 2026–2027 Presents',
+  theme: 'Satu Jiwa, Satu Gerakan, Sejuta Prestasi',
+  heroKicker: 'Festival & Ajang Kompetisi Pelajar',
+  presenterLine: 'OPDIM VISTARA 2026/2027 PRESENTS',
   domain: 'https://myf.my.id',
   thankYouUrl: 'https://myf.my.id/thank-you',
 
-  // Tanggal pelaksanaan resmi (WITA / UTC+8 — Kota Gorontalo)
-  eventDateISO: '2027-01-25T08:00:00+08:00',
-  eventDateDisplay: '25 Januari 2027',
-  eventLocationShort: 'Kota Gorontalo',
-  eventLocationFull: 'Kota Gorontalo — Lokasi Detail Mengacu Proposal Resmi MYF 2027',
+  // Tanggal, waktu, dan lokasi pelaksanaan resmi (WITA / UTC+08:00 — Asia/Makassar)
+  eventDateISO: '2027-01-23T07:00:00+08:00',
+  eventDayDisplay: 'Sabtu',
+  eventDateShort: '23 Januari 2027',
+  eventDateDisplay: 'Sabtu, 23 Januari 2027',
+  eventHoursDisplay: '07.00–22.00 WITA',
+  eventLocationShort: 'Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo',
+  eventLocationFull: 'Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo',
 
   // Identitas penyelenggara resmi
   organizer: {
     organization: 'Organisasi Peserta Didik Intra Madrasah (OPDIM)',
-    institution: 'MA Muhammadiyah Unggulan Kota Gorontalo',
-    period: 'OPDIM VISTARA 2026–2027',
-    slogan: 'Satu Pilihan, Seribu Perubahan.',
+    institution: 'Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo',
+    period: 'VISTARA 2026/2027',
+    fullPeriodLabel: 'OPDIM VISTARA 2026/2027',
+    slogan: 'Satu Pilihan Seribu Perubahan',
   },
 
-  // Informasi kontak & media sosial (Placeholder terpusat — perbarui sesuai data resmi panitia)
+  // Target kepesertaan & biaya pendaftaran resmi
+  participation: {
+    schoolEligibility: 'MTs/SMP Muhammadiyah Sederajat',
+    invitedSchoolsRange: '15–20 madrasah',
+    targetSchools: 15,
+    participantsPerSchool: 12,
+    malePerSchool: 6,
+    femalePerSchool: 6,
+    totalTargetParticipants: 180,
+    branchesCount: 3,
+    registrationFeeAmount: 'Rp250.000',
+    registrationFeeUnit: 'per madrasah',
+    registrationFeeDisplay: 'Rp250.000 per madrasah',
+  },
+
+  // Informasi kontak & media sosial resmi
   contact: {
-    contactPersonName: '[Narahubung Resmi Panitia MYF 2027]',
-    contactRole: 'Sekretariat & Verifikasi Pendaftaran MYF 2027',
-    whatsappDisplay: WHATSAPP_DISPLAY_NUMBER,
-    email: '[Menunggu Email Resmi Panitia]',
-    instagramHandle: '@opdim.vistara (Placeholder — Verifikasi Panitia)',
+    contacts: OFFICIAL_CONTACTS,
+    whatsappDisplay: OFFICIAL_CONTACTS.map((c) => `${c.name} (${c.phoneDisplay})`).join(' · '),
+    instagramHandle: '@opdim.vistara',
     instagramUrl: (env.VITE_INSTAGRAM_URL || '').trim(),
-    secretariatAddress: 'MA Muhammadiyah Unggulan Kota Gorontalo, Kota Gorontalo',
+    secretariatAddress: 'Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo',
   },
 
-  // Ringkasan kontingen resmi
+  // Ringkasan angka resmi
   contingentMetrics: {
     participants: 12,
-    contingents: 1,
+    male: 6,
+    female: 6,
+    targetSchools: 15,
+    totalParticipants: 180,
     branches: 3,
   },
 
   // Navigasi utama (5 tautan ringkas 1 baris)
   navLinks: [
-    { label: 'About', href: '#about' },
-    { label: 'Competitions', href: '#competitions' },
-    { label: 'Schedule', href: '#schedule' },
-    { label: 'Requirements', href: '#requirements' },
+    { label: 'Tentang', href: '#about' },
+    { label: 'Lomba', href: '#competitions' },
+    { label: 'Jadwal', href: '#schedule' },
+    { label: 'Persyaratan', href: '#requirements' },
     { label: 'FAQ', href: '#faq' },
   ],
 } as const;

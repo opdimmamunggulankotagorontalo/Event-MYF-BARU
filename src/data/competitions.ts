@@ -1,101 +1,112 @@
 /**
- * Data Tiga Cabang Perlombaan MYF 2027
+ * Data Tiga Cabang Perlombaan Resmi MYF 2027
+ * Mengacu pada Proposal Kegiatan Resmi Muhammadiyah Youth Festival 2027:
+ * 1. PBB (Peraturan Baris-Berbaris)
+ * 2. TARI
+ * 3. YEL-YEL
  *
- * CATATAN PENTING UNTUK PANITIA:
- * File ini belum diisi nama cabang spesifik karena dokumen proposal resmi MYF 2027
- * belum dilampirkan di repository. Sesuai ketentuan proyek, jangan mengarang nama cabang,
- * ketentuan teknis, maupun biaya. Perbarui langsung objek di bawah ini mengikuti
- * Proposal Resmi Muhammadiyah Youth Festival 2027.
+ * Catatan keakuratan faktual:
+ * Proposal menetapkan 3 cabang lomba dan 12 peserta per madrasah (6 putra & 6 putri),
+ * namun tidak merinci pembagian kuota per cabang maupun rubrik penilaian teknis.
+ * Detail juknis resmi dikonfirmasi langsung melalui narahubung panitia.
  */
+
+import pbbImage from '../assets/images/myf_competition_pbb_1797742007364.jpg';
+import tariImage from '../assets/images/myf_competition_tari_1797742006432.jpg';
+import yelyelImage from '../assets/images/myf_competition_yelyel_1797742005721.jpg';
 
 export interface CompetitionBranch {
   id: string;
   index: string;
   name: string;
-  officialStatus: string;
-  category: string;
+  shortName: string;
+  tagline: string;
+  image: string;
+  imageAlt: string;
+  accentLabel: string;
+  scheduleBlock: string;
   shortDescription: string;
-  fullDescription: string;
-  participantInfo: string;
-  requirements: string[];
-  keyRules: string[];
-  featured?: boolean;
+  purposePoints: string[];
+  proposalSummary: string;
+  confirmationNote: string;
 }
 
 export const COMPETITIONS_META = {
-  sectionTitle: 'Explore the Competitions.',
+  sectionTitle: 'Tiga Cabang Perlombaan Resmi.',
   sectionSubtitle:
-    'Setiap kontingen terdiri dari 12 peserta yang berkompetisi pada tiga cabang perlombaan resmi sesuai pedoman proposal Muhammadiyah Youth Festival 2027.',
+    'MYF 2027 menghadirkan tepat tiga cabang perlombaan bagi kontingen pelajar MTs/SMP Muhammadiyah Sederajat sebagai ruang pengembangan disiplin, kreativitas, dan kerja sama tim.',
   proposalNotice:
-    'Rincian nama cabang, juknis, dan rubrik penilaian mengikuti dokumen Proposal Resmi MYF 2027. Panitia dapat memperbarui data pada src/data/competitions.ts.',
+    'Setiap madrasah mengirimkan 12 peserta (6 putra dan 6 putri). Ketentuan teknis pelaksanaan, tata tertib lomba, dan rubrik penilaian resmi dikonfirmasi melalui narahubung panitia MYF 2027.',
 };
 
 export const COMPETITIONS: CompetitionBranch[] = [
   {
-    id: 'cabang-01',
+    id: 'pbb',
     index: '01',
-    name: 'Cabang Perlombaan I',
-    officialStatus: 'Mengacu Proposal Resmi MYF 2027',
-    category: 'Cabang Utama Kontingen',
+    name: 'PBB (Peraturan Baris-Berbaris)',
+    shortName: 'PBB',
+    tagline: 'Disiplin, Ketegasan & Kekompakan Formasi',
+    image: pbbImage,
+    imageAlt:
+      'Ilustrasi tim pelajar madrasah melaksanakan formasi Peraturan Baris-Berbaris (PBB) secara serempak dalam nuansa Muhammadiyah Youth Festival 2027',
+    accentLabel: 'Kedisiplinan & Kepemimpinan',
+    scheduleBlock: '09.15–15.00 WITA (Sabtu, 23 Januari 2027)',
     shortDescription:
-      'Bagian pertama dari rangkaian tiga cabang perlombaan resmi Muhammadiyah Youth Festival 2027 yang dirancang mengasah kapasitas, sportivitas, dan kolaborasi pelajar.',
-    fullDescription:
-      'Detail nama cabang, format babak penyisihan hingga final, durasi tampil, serta kriteria penilaian mengikuti ketentuan dalam dokumen Proposal Resmi MYF 2027 yang diterbitkan oleh OPDIM VISTARA 2026–2027.',
-    participantInfo: 'Komposisi peserta mengacu pembagian resmi dari total 12 peserta dalam 1 kontingen.',
-    requirements: [
-      'Peserta merupakan pelajar aktif yang terdaftar secara sah dalam satu kontingen resmi.',
-      'Identitas peserta wajib didaftarkan melalui formulir Tally resmi MYF 2027.',
-      'Kelengkapan berkas peserta dan surat tugas/rekomendasi mengacu proposal resmi.',
+      'Cabang perlombaan baris-berbaris untuk melatih kedisiplinan, ketegasan, koordinasi, ketepatan gerak, kepemimpinan, dan kerja sama tim dalam satu formasi yang padu.',
+    purposePoints: [
+      'Mengembangkan kedisiplinan dan ketepatan gerak dalam barisan.',
+      'Melatih ketegasan, koordinasi komando, dan jiwa kepemimpinan.',
+      'Menumbuhkan kekompakan serta kerja sama tim dalam satu formasi utuh.',
     ],
-    keyRules: [
-      'Peserta wajib mengikuti seluruh rangkaian teknis dan arahan dewan juri.',
-      'Ketentuan teknis, perlengkapan, dan sistem gugur/penilaian mengacu juknis resmi proposal.',
-      'Keputusan dewan juri bersifat mutlak sesuai tata tertib MYF 2027.',
-    ],
-    featured: true,
+    proposalSummary:
+      'Dalam proposal resmi MYF 2027, lomba PBB dilaksanakan pada sesi pagi hingga siang hari (09.15–15.00 WITA) bersama pelaksanaan lomba Yel-Yel.',
+    confirmationNote:
+      'Komposisi peserta dari 12 delegasi madrasah serta ketentuan teknis baris-berbaris akan diinformasikan secara resmi oleh panitia melalui narahubung atau technical meeting.',
   },
   {
-    id: 'cabang-02',
+    id: 'tari',
     index: '02',
-    name: 'Cabang Perlombaan II',
-    officialStatus: 'Mengacu Proposal Resmi MYF 2027',
-    category: 'Cabang Utama Kontingen',
+    name: 'Tari',
+    shortName: 'Tari',
+    tagline: 'Ekspresi Seni, Kreativitas & Kekayaan Budaya',
+    image: tariImage,
+    imageAlt:
+      'Ilustrasi penampilan seni tari pelajar madrasah di atas panggung Muhammadiyah Youth Festival 2027 dengan tata cahaya ungu dan emas',
+    accentLabel: 'Ekspresi Seni & Budaya',
+    scheduleBlock: '15.30–17.30 WITA & 19.30–21.00 WITA',
     shortDescription:
-      'Bagian kedua dari tiga cabang perlombaan resmi MYF 2027 yang mewadahi daya cipta, kecakapan intelektual, dan keberanian berekspresi generasi muda.',
-    fullDescription:
-      'Nama cabang resmi, petunjuk pelaksanaan (juklak), petunjuk teknis (juknis), serta jadwal spesifik cabang perlombaan kedua ditetapkan penuh berdasarkan Proposal Resmi MYF 2027.',
-    participantInfo: 'Komposisi peserta mengacu pembagian resmi dari total 12 peserta dalam 1 kontingen.',
-    requirements: [
-      'Peserta tercatat dalam daftar resmi kontingen yang telah diajukan melalui formulir Tally.',
-      'Memenuhi ketentuan jenjang dan verifikasi identitas pelajar sesuai proposal.',
-      'Didampingi oleh pembina/pendamping resmi kontingen saat registrasi ulang.',
+      'Wadah ekspresi kreativitas, olah seni, kekayaan budaya, kerja sama tim, dan kemampuan artistik pelajar di atas panggung Muhammadiyah Youth Festival 2027.',
+    purposePoints: [
+      'Memberikan ruang ekspresi kreativitas dan kemampuan artistik peserta didik.',
+      'Menampilkan kekayaan budaya melalui gerak tari yang harmonis di atas panggung.',
+      'Melatih kekompakan, keselarasan, dan tanggung jawab kolektif tim.',
     ],
-    keyRules: [
-      'Kehadiran tepat waktu sesuai jadwal pemanggilan cabang perlombaan.',
-      'Tema karya/materi dan ketentuan peralatan mengikuti buku panduan resmi panitia.',
-      'Menjunjung tinggi sportivitas, etika pelajar, dan nilai kebersamaan MYF 2027.',
-    ],
+    proposalSummary:
+      'Berdasarkan jadwal resmi proposal MYF 2027, Lomba Tari dilaksanakan dalam dua sesi pada Sabtu, 23 Januari 2027: sesi sore pukul 15.30–17.30 WITA dan lanjutan malam pukul 19.30–21.00 WITA (diselingi waktu Ishoma).',
+    confirmationNote:
+      'Detail durasi tampil, konsep karya, kostum, serta ketentuan teknis panggung mengikuti arahan resmi panitia MYF 2027.',
   },
   {
-    id: 'cabang-03',
+    id: 'yel-yel',
     index: '03',
-    name: 'Cabang Perlombaan III',
-    officialStatus: 'Mengacu Proposal Resmi MYF 2027',
-    category: 'Cabang Utama Kontingen',
+    name: 'Yel-Yel',
+    shortName: 'Yel-Yel',
+    tagline: 'Antusiasme, Komunikasi & Identitas Kelompok',
+    image: yelyelImage,
+    imageAlt:
+      'Ilustrasi tim pelajar madrasah menampilkan yel-yel kreatif dengan kekompakan dan semangat tinggi di Muhammadiyah Youth Festival 2027',
+    accentLabel: 'Kreativitas & Semangat Tim',
+    scheduleBlock: '09.15–15.00 WITA (Sabtu, 23 Januari 2027)',
     shortDescription:
-      'Bagian ketiga dari rangkaian tiga cabang perlombaan resmi MYF 2027 yang memperkuat sinergi tim, karakter kepemimpinan, dan semangat prestasi kolektif.',
-    fullDescription:
-      'Judul resmi cabang ketiga, mekanisme perlombaan, daftar perlengkapan, serta ketentuan penghargaan merujuk sepenuhnya pada dokumen Proposal Resmi MYF 2027.',
-    participantInfo: 'Komposisi peserta mengacu pembagian resmi dari total 12 peserta dalam 1 kontingen.',
-    requirements: [
-      'Terdaftar sebagai bagian dari kuota 12 peserta dalam 1 kontingen resmi.',
-      'Telah menyelesaikan proses pendaftaran Tally dan verifikasi administrasi panitia.',
-      'Mematuhi seluruh persyaratan khusus cabang yang tercantum dalam proposal.',
+      'Cabang lomba yang mengembangkan kreativitas, antusiasme, komunikasi, kerja sama tim, serta ekspresi positif identitas kelompok secara penuh semangat.',
+    purposePoints: [
+      'Mengasah kreativitas dan daya ekspresi positif identitas madrasah/kelompok.',
+      'Membangun antusiasme, energi kebersamaan, dan komunikasi tim yang solid.',
+      'Menanamkan sportivitas dan sikap saling menghargai antarpeserta.',
     ],
-    keyRules: [
-      'Pelaksanaan perlombaan berlangsung sesuai alur resmi pada 25 Januari 2027.',
-      'Perubahan atau penggantian nama peserta wajib dikoordinasikan dengan panitia sebelum batas ketentuan.',
-      'Seluruh ketentuan sanksi dan diskualifikasi mengikuti pedoman resmi MYF 2027.',
-    ],
+    proposalSummary:
+      'Dalam jadwal resmi proposal MYF 2027, Lomba Yel-Yel berlangsung dalam blok waktu yang sama dengan Lomba PBB pada pukul 09.15–15.00 WITA.',
+    confirmationNote:
+      'Ketentuan teknis penampilan dan pembagian anggota tim dari total 12 peserta madrasah dikonfirmasikan melalui panitia resmi MYF 2027.',
   },
 ];

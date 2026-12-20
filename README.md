@@ -2,12 +2,12 @@
 
 > **"Satu Jiwa, Satu Gerakan, Sejuta Prestasi."**
 
-Website resmi **Muhammadiyah Youth Festival (MYF) 2027** yang diselenggarakan oleh **Organisasi Peserta Didik Intra Madrasah (OPDIM) VISTARA 2026–2027**, MA Muhammadiyah Unggulan Kota Gorontalo.
+Website resmi **Muhammadiyah Youth Festival (MYF) 2027** yang diselenggarakan oleh **Organisasi Peserta Didik Intra Madrasah (OPDIM) VISTARA 2026/2027**, Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo.
 
 - **Domain Resmi:** `https://myf.my.id`
 - **Halaman Konfirmasi (Redirect Tally):** `https://myf.my.id/thank-you`
-- **Tanggal Pelaksanaan:** 25 Januari 2027
-- **Ketentuan Kontingen:** 1 Kontingen · 12 Peserta · 3 Cabang Perlombaan
+- **Tanggal Pelaksanaan:** Sabtu, 23 Januari 2027 (07.00–22.00 WITA)
+- **Ketentuan Kontingen:** 12 Peserta per Madrasah (6 Putra · 6 Putri) · 3 Cabang Lomba (PBB, Tari, Yel-Yel) · Rp250.000 per madrasah
 
 ---
 
@@ -72,9 +72,9 @@ npm run build
     ├── context/
     │   └── ActionModalContext.tsx
     ├── data/
-    │   ├── competitions.ts     # Data 3 cabang perlombaan resmi
-    │   ├── schedule.ts         # Data rundown 25 Januari 2027
-    │   ├── requirements.ts     # Konten About, Persyaratan, dan 5 tahapan proses
+    │   ├── competitions.ts     # Data 3 cabang perlombaan resmi (PBB, Tari, Yel-Yel)
+    │   ├── schedule.ts         # Data rundown Sabtu, 23 Januari 2027 (07.00–22.00 WITA)
+    │   ├── requirements.ts     # Konten Latar Belakang, 7 Tujuan, Penghargaan, & Persyaratan
     │   └── faq.ts              # 9 pertanyaan & jawaban FAQ
     ├── pages/
     │   ├── HomePage.tsx        # Halaman utama (Section 01–11)
@@ -177,26 +177,21 @@ Pengaturan redirect dilakukan di dashboard akun Tally Anda (tidak dapat diubah o
 
 ---
 
-## Catatan Placeholder Menunggu Proposal Resmi
+## Catatan Konfirmasi Lanjutan Panitia
 
-Karena dokumen proposal resmi tidak tersedia di repository awal, tidak ada informasi yang dikarang. Perbarui placeholder berikut setelah proposal final diterima:
-- URL Formulir Tally (`src/config/site.ts`)
-- Nama Narahubung, Nomor WhatsApp, dan Instagram Resmi (`src/config/site.ts`)
-- Lokasi venue spesifik di Kota Gorontalo (`src/config/site.ts`)
-- Nama resmi & juknis 3 Cabang Perlombaan (`src/data/competitions.ts`)
-- Jam pasti tiap sesi rundown 25 Januari 2027 (`src/data/schedule.ts`)
-- Nominal biaya & rekening pembayaran resmi (`src/data/requirements.ts` & `src/data/faq.ts`)
+Informasi berikut mengacu penuh pada Proposal Resmi MYF 2027 dan menunggu konfirmasi lanjutan panitia sebelum dipublikasikan secara spesifik:
+- URL Formulir Tally (`VITE_TALLY_FORM_URL` atau `src/config/site.ts`)
+- Rekening tujuan pembayaran resmi biaya pendaftaran **Rp250.000 per madrasah** (terpisah dari rekening donasi OPDIM)
+- Ketentuan teknis/juknis pelaksanaan & kriteria penilaian cabang PBB, Tari, dan Yel-Yel serta pembagian kuota 12 peserta per cabang
+- Batas akhir pendaftaran dan jadwal technical meeting (jika ditetapkan)
 
 ---
 
 ## Checklist Konfigurasi Manual Panitia
 
 - [ ] URL formulir Tally sudah dimasukkan.
-- [ ] Nomor WhatsApp narahubung sudah dimasukkan.
-- [ ] Pesan konfirmasi WhatsApp sudah diperiksa.
+- [x] Dua nomor WhatsApp narahubung resmi sudah dimasukkan (`Selvianingsih Salilama, S.Pd.` & `Rafael Ahmad Baihaqih Djafara`).
+- [x] Pesan konfirmasi WhatsApp sudah disesuaikan dengan format resmi.
 - [ ] Tally Redirect on completion sudah diarahkan ke `/thank-you`.
-- [ ] Informasi proposal telah diverifikasi.
-- [ ] Website berhasil diuji di smartphone.
-- [ ] Website berhasil diuji di desktop.
-- [ ] Production build berhasil.
-- [ ] Domain sudah mengarah ke deployment yang benar.
+- [x] Informasi proposal (23 Januari 2027, 7 tujuan, PBB/Tari/Yel-Yel, jadwal, biaya Rp250.000/madrasah, penghargaan) telah disinkronkan.
+- [ ] Production verification & domain `myf.my.id` aktif.

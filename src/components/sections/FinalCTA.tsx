@@ -14,26 +14,28 @@ export function FinalCTA() {
       <div className="relative z-10 mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8 text-center">
         <AnimatedSection>
           <p className="text-xs sm:text-sm font-medium tracking-wide text-[#E2C675] mb-5">
-            {SITE_CONFIG.eventName} {SITE_CONFIG.year} · {SITE_CONFIG.eventDateDisplay}
+            {SITE_CONFIG.eventName} {SITE_CONFIG.year} · {SITE_CONFIG.eventDateDisplay} ·{' '}
+            {SITE_CONFIG.eventHoursDisplay}
           </p>
 
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.06]">
-            THIS IS YOUR MOMENT.
+            DAFTARKAN KONTINGEN MADRASAH ANDA.
           </h2>
 
           <p className="mt-6 text-base sm:text-lg lg:text-xl text-[#D7C7F0] leading-relaxed max-w-2xl mx-auto">
-            Satukan semangat, tunjukkan kemampuan, dan jadilah bagian dari gerakan generasi
-            berprestasi.
+            Wujudkan semangat ukhuwah, sportivitas, dan prestasi bersama pelajar MTs/SMP
+            Muhammadiyah Sederajat di {SITE_CONFIG.eventLocationShort}.
           </p>
 
           <div className="mt-10 flex flex-col items-center gap-4">
             <RegisterAction
-              label="REGISTER YOUR CONTINGENT"
+              label="Daftar Sekarang"
               variant="gold"
               className="px-8 py-4 text-sm sm:text-base tracking-wide"
             />
             <p className="text-xs sm:text-sm text-[#B99AE1]">
-              1 Kontingen · 12 Peserta · 3 Cabang Perlombaan · Formulir Resmi Tally
+              12 Peserta (6 Putra · 6 Putri) · PBB, Tari &amp; Yel-Yel · Rp250.000 per Madrasah ·
+              Formulir Resmi Tally
             </p>
           </div>
         </AnimatedSection>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, Calendar, MapPin } from 'lucide-react';
+import { ArrowDown, Calendar, Clock, MapPin } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
 import { RegisterAction } from '../ui/RegisterAction';
 import { Countdown } from '../ui/Countdown';
@@ -110,12 +110,12 @@ export function Hero() {
 
       {/* Hero Foreground Content */}
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        {/* Presenter & Event Coordinates (Clean Unboxed Metadata) */}
+        {/* Presenter & Official Event Coordinates */}
         <motion.div
           {...reveal(0)}
-          className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm font-medium text-[#CFC0E8] mb-8"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-medium text-[#CFC0E8] mb-8"
         >
-          <span className="text-[#E2C675] font-semibold tracking-wide">
+          <span className="text-[#E2C675] font-bold tracking-[0.12em]">
             {SITE_CONFIG.presenterLine}
           </span>
           <span aria-hidden="true" className="text-white/30">
@@ -129,8 +129,8 @@ export function Hero() {
             ·
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#C9A84C]" />
-            <span>{SITE_CONFIG.eventLocationShort}</span>
+            <Clock className="w-3.5 h-3.5 text-[#C9A84C]" />
+            <span className="font-mono tabular-nums">{SITE_CONFIG.eventHoursDisplay}</span>
           </span>
         </motion.div>
 
@@ -139,14 +139,15 @@ export function Hero() {
           <div className="lg:col-span-8">
             <motion.p
               {...reveal(0.08)}
-              className="text-sm sm:text-base font-semibold tracking-[0.14em] text-[#C9A84C] mb-4"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.1em] text-[#C9A84C] mb-4 uppercase"
             >
-              {SITE_CONFIG.heroKicker}
+              <MapPin className="w-3.5 h-3.5 shrink-0" />
+              <span>{SITE_CONFIG.eventLocationFull}</span>
             </motion.p>
 
             <motion.h1
               {...reveal(0.14)}
-              className="font-extrabold tracking-tight text-white leading-[1.02] text-[clamp(2.5rem,6vw,4.75rem)]"
+              className="font-extrabold tracking-tight text-white leading-[1.02] text-[clamp(2.4rem,5.8vw,4.65rem)] uppercase"
             >
               <span className="block">Muhammadiyah</span>
               <span className="block">Youth Festival</span>
@@ -170,9 +171,12 @@ export function Hero() {
               {...reveal(0.28)}
               className="mt-4 text-sm sm:text-base text-[#C4B2E3] leading-relaxed max-w-xl"
             >
-              Festival pelajar persembahan {SITE_CONFIG.organizer.organization},{' '}
-              {SITE_CONFIG.organizer.institution}. Menyatukan kolaborasi, kompetisi, kreativitas,
-              dan persaudaraan generasi muda dalam satu panggung prestasi.
+              Festival dan ajang kompetisi antarpelajar{' '}
+              <span className="text-white font-medium">
+                {SITE_CONFIG.participation.schoolEligibility}
+              </span>{' '}
+              yang diselenggarakan oleh {SITE_CONFIG.organizer.organization} (
+              {SITE_CONFIG.organizer.period}), {SITE_CONFIG.organizer.institution}.
             </motion.p>
 
             {/* Primary & Secondary CTAs */}
@@ -185,13 +189,13 @@ export function Hero() {
                 href="#about"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm sm:text-base font-medium text-[#F5F0FC] hover:bg-white/10 hover:border-white/35 transition-all duration-200 whitespace-nowrap shrink-0"
               >
-                <span>Jelajahi Festival</span>
+                <span>Pelajari Festival</span>
                 <ArrowDown className="w-4 h-4 text-[#C9A84C]" />
               </a>
             </motion.div>
           </div>
 
-          {/* Right Editorial Summary Column (Desktop Accent Anchor) */}
+          {/* Right Editorial Summary Column (Official Figures) */}
           <motion.div
             {...reveal(0.32)}
             className="lg:col-span-4 lg:pb-1 border-t lg:border-t-0 lg:border-l border-white/12 pt-6 lg:pt-0 lg:pl-8 space-y-5"
@@ -199,7 +203,7 @@ export function Hero() {
             <div>
               <p className="text-xs font-medium text-[#B99AE1]">Penyelenggara Resmi</p>
               <p className="mt-1 text-sm sm:text-base font-semibold text-white">
-                {SITE_CONFIG.organizer.period}
+                {SITE_CONFIG.organizer.fullPeriodLabel}
               </p>
               <p className="text-xs sm:text-sm text-[#CFC0E8]">
                 {SITE_CONFIG.organizer.institution}
@@ -210,12 +214,12 @@ export function Hero() {
 
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <p className="font-mono tabular-nums text-2xl font-bold text-[#E2C675]">12</p>
-                <p className="mt-0.5 text-xs text-[#C4B2E3]">Peserta</p>
+                <p className="font-mono tabular-nums text-2xl font-bold text-[#E2C675]">15</p>
+                <p className="mt-0.5 text-xs text-[#C4B2E3]">Target Madrasah</p>
               </div>
               <div>
-                <p className="font-mono tabular-nums text-2xl font-bold text-white">01</p>
-                <p className="mt-0.5 text-xs text-[#C4B2E3]">Kontingen</p>
+                <p className="font-mono tabular-nums text-2xl font-bold text-white">12</p>
+                <p className="mt-0.5 text-xs text-[#C4B2E3]">Peserta / Sekolah</p>
               </div>
               <div>
                 <p className="font-mono tabular-nums text-2xl font-bold text-white">03</p>
@@ -223,9 +227,15 @@ export function Hero() {
               </div>
             </div>
 
-            <p className="text-xs text-[#B99AE1] leading-relaxed">
-              Lokasi kegiatan: {SITE_CONFIG.eventLocationFull}.
-            </p>
+            <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 space-y-1">
+              <p className="text-xs text-[#B99AE1]">Biaya Pendaftaran Resmi</p>
+              <p className="font-mono tabular-nums text-base font-bold text-[#E2C675]">
+                {SITE_CONFIG.participation.registrationFeeDisplay}
+              </p>
+              <p className="text-[11px] text-[#CFC0E8]">
+                6 peserta putra &amp; 6 peserta putri per madrasah · PBB, Tari &amp; Yel-Yel
+              </p>
+            </div>
           </motion.div>
         </div>
 
@@ -236,13 +246,13 @@ export function Hero() {
         >
           <div className="lg:col-span-4">
             <p className="text-xs font-semibold tracking-wider text-[#C9A84C]">
-              Menuju Hari Pelaksanaan
+              Menuju Pembukaan Acara
             </p>
             <p className="mt-1 text-lg sm:text-xl font-bold text-white">
               {SITE_CONFIG.eventDateDisplay}
             </p>
             <p className="mt-0.5 text-xs sm:text-sm text-[#B99AE1]">
-              Zona Waktu Indonesia Tengah (WITA)
+              Mulai 07.00 WITA (Asia/Makassar) · Hingga 22.00 WITA
             </p>
           </div>
           <div className="lg:col-span-8">

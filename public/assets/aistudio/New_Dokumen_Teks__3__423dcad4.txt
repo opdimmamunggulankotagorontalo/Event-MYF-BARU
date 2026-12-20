@@ -1,0 +1,1032 @@
+# MASTER PROMPT: MYF 2027 | CONTENT ACCURACY AUDIT & WEBSITE REFINEMENT
+## Official Website Correction | Muhammadiyah Youth Festival 2027
+
+You are now acting as a Senior Web Developer, Content Strategist, UI/UX Designer, Information Architect, and Quality Assurance Engineer.
+
+Your task is to conduct a comprehensive content audit and refinement of the EXISTING Muhammadiyah Youth Festival (MYF) 2027 website currently available in this Google AI Studio project.
+
+This is a SECOND-PHASE DEVELOPMENT TASK.
+
+The website has already been generated and its general visual design, layout, and structure exist.
+
+Your responsibility is NOT to recreate the entire website from scratch.
+
+Your responsibility is to inspect the existing website, identify factual inaccuracies, correct all incorrect information, complete missing sections, improve information architecture, and ensure that every publicly displayed detail accurately reflects the official MYF 2027 activity proposal.
+
+The attached document:
+
+**PROPOSAL KEGIATAN MYF FINALL (1).docx**
+
+is the PRIMARY SOURCE OF TRUTH.
+
+Read and analyze the entire proposal, including its tables and appendices, before modifying the website.
+
+Never prioritize previously generated website content over the official proposal.
+
+---
+
+# PART 1. CRITICAL WORKING PRINCIPLES
+
+## 1.1 Preserve the existing website
+
+First, inspect the complete existing project.
+
+Identify:
+- Current framework and architecture.
+- Existing homepage structure.
+- Existing component hierarchy.
+- Existing visual identity.
+- Existing navigation.
+- Existing animation system.
+- Existing registration integration.
+- Existing Tally URL.
+- Existing WhatsApp integration.
+- Existing Thank You Page.
+- Existing responsive implementation.
+- Existing image assets and logos.
+- Existing configuration files.
+
+Preserve all working functionality.
+
+DO NOT:
+- Delete the existing project.
+- Rebuild the website from scratch unnecessarily.
+- Replace the existing design with a generic template.
+- Remove existing assets without a valid reason.
+- Break working animations.
+- Break the existing Tally integration.
+- Remove functional navigation.
+- Replace real URLs with fabricated URLs.
+- Introduce unnecessary backend infrastructure.
+
+Maintain the current visual direction and improve it where necessary.
+
+The objective is to produce a more accurate and complete version of the website, not a completely different website.
+
+## 1.2 Strict factual accuracy
+
+Every factual statement on the website must be supported by the official proposal.
+
+Do not invent:
+- Event details.
+- Competition categories.
+- Competition rules.
+- Competition judging criteria.
+- Participant eligibility beyond the stated target.
+- Additional participant quotas.
+- Award types.
+- Registration deadlines.
+- Event schedules.
+- Payment procedures.
+- Payment accounts for registration.
+- Additional organizers.
+- Sponsors.
+- Partner organizations.
+- Locations.
+- Contact information.
+
+Where information is unavailable, use a carefully worded explanation or direct visitors to the official committee contacts.
+
+Do not fill information gaps with assumptions.
+
+## 1.3 Content language
+
+The primary website language must be Indonesian.
+
+English phrases can remain as visual accents or section labels where appropriate, but essential information, registration requirements, event details, and administrative instructions must be clearly understandable in Indonesian.
+
+Use professional, polished, informative, and engaging language.
+
+---
+
+# PART 2. OFFICIAL MYF INFORMATION DATABASE
+
+The following information is authoritative and must be used consistently throughout the entire website.
+
+## 2.1 Official event identity
+
+Official event name:
+
+MUHAMMADIYAH YOUTH FESTIVAL (MYF) 2027
+
+Official event theme:
+
+"Satu Jiwa, Satu Gerakan, Sejuta Prestasi"
+
+Official organizer:
+
+Organisasi Peserta Didik Intra Madrasah (OPDIM)
+
+Institution:
+
+Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo
+
+Organizational period:
+
+VISTARA 2026/2027
+
+OPDIM organizational slogan:
+
+"Satu Pilihan Seribu Perubahan"
+
+IMPORTANT DISTINCTION:
+
+The MYF theme and OPDIM slogan are two different things.
+
+MYF theme:
+"Satu Jiwa, Satu Gerakan, Sejuta Prestasi"
+
+OPDIM slogan:
+"Satu Pilihan Seribu Perubahan"
+
+Do not confuse them or use them interchangeably.
+
+## 2.2 Official event date and location
+
+Official day:
+
+Sabtu
+
+Official date:
+
+23 Januari 2027
+
+Official operating hours:
+
+07.00–22.00 WITA.
+
+The event is expected to finish at approximately 22.00 WITA.
+
+Official location:
+
+Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo.
+
+CRITICAL CORRECTION:
+
+Previous website content or generated content may mention 25 Januari 2027.
+
+THIS IS INCORRECT ACCORDING TO THE PROVIDED OFFICIAL PROPOSAL.
+
+Replace every incorrect occurrence of:
+- 25 Januari 2027.
+- January 25, 2027.
+- Any countdown configured for January 25, 2027.
+
+The correct date is:
+
+23 JANUARY 2027.
+
+Apply this correction globally, not just in the homepage.
+
+Search all source files, components, configurations, metadata, countdown implementations, SEO descriptions, social sharing metadata, footer content, and Thank You Page.
+
+The countdown must target the opening of the event:
+
+23 January 2027, 07:00 WITA.
+
+Use the Asia/Makassar timezone or an equivalent UTC+08:00 timestamp.
+
+Do not change the official date elsewhere in the application.
+
+---
+
+# PART 3. OFFICIAL EVENT BACKGROUND
+
+The website must explain MYF according to the actual background described in the proposal.
+
+MYF is designed as an inter-madrasah festival and competition that brings together students from various MTs/SMP Muhammadiyah or equivalent schools.
+
+The event is intended to create a constructive, creative, educational, and ukhuwah-oriented environment.
+
+Its broader purpose includes:
+
+- Developing Islamic character.
+- Improving discipline.
+- Encouraging responsibility.
+- Strengthening independence.
+- Developing social awareness.
+- Building communication skills.
+- Encouraging collaboration.
+- Developing leadership.
+- Encouraging creativity.
+- Strengthening sportsmanship.
+- Facilitating positive relationships between participating schools.
+
+The event is not merely a competition to determine winners.
+
+It is also intended to become:
+- A platform for student development.
+- An opportunity for inter-school friendship.
+- A space for exchanging experiences.
+- A medium for strengthening student character.
+- An opportunity to develop positive relationships between schools.
+
+Include the Islamic foundation mentioned in the proposal:
+
+QS. Al-Māidah: 2.
+
+Its relevance is the importance of helping one another in goodness and righteousness.
+
+Do not distort the meaning of the verse.
+
+Avoid rewriting the background into generic promotional copy that loses the educational, Islamic, and collaborative character of the event.
+
+---
+
+# PART 4. OFFICIAL OBJECTIVES
+
+The proposal identifies SEVEN main objectives.
+
+All seven must be accurately represented in the About or Objectives section.
+
+1. MEMPERERAT SILATURAHMI ANTARPELAJAR
+
+Provide a positive environment for students from different schools to interact, get to know each other, and develop brotherhood in a harmonious atmosphere.
+
+2. MENGEMBANGKAN BAKAT DAN KREATIVITAS PESERTA DIDIK
+
+Provide opportunities for students to express their talents and interests through marching formation activities, dance, and creative team cheers.
+
+3. MELATIH KEDISIPLINAN DAN TANGGUNG JAWAB
+
+Encourage punctuality, discipline, compliance with rules, and responsibility during preparation and competition.
+
+4. MENUMBUHKAN KEKOMPAKAN DAN KERJA SAMA TIM
+
+Develop effective communication, coordination, teamwork, and collective effort.
+
+5. MENANAMKAN SPORTIVITAS DAN SIKAP SALING MENGHARGAI
+
+Encourage honesty, sportsmanship, respect for other participants, and acceptance of competition results.
+
+6. MENJADI WADAH PERTUKARAN PENGALAMAN ANTARMADRASAH
+
+Provide opportunities for schools to share experience, learn from each other, and exchange inspiration.
+
+7. MEMBANGUN HUBUNGAN POSITIF ANTARA OPDIM DAN MADRASAH PESERTA
+
+Strengthen institutional communication, relationships, and sustainable collaboration.
+
+DESIGN INSTRUCTION:
+
+Do not display all seven objectives as identical boring cards.
+
+Use an attractive editorial layout, numbered visual blocks, alternating content sections, or interactive presentation.
+
+Preserve the actual meaning of all seven objectives.
+
+---
+
+# PART 5. OFFICIAL PARTICIPANT TARGET & REGISTRATION REQUIREMENTS
+
+This information is extremely important.
+
+Correct all currently inaccurate participant information.
+
+Official target participants:
+
+Students from:
+
+MTs/SMP Muhammadiyah Sederajat.
+
+Participation information:
+
+| Information | Official Details |
+|---|---|
+| Invited schools | 15–20 madrasahs |
+| Target participating schools | 15 madrasahs |
+| Participants per school | 12 students |
+| Male participants | 6 students |
+| Female participants | 6 students |
+| Total target participants | 180 students |
+| Registration cost | Rp250.000 per madrasah |
+
+IMPORTANT CALCULATION:
+
+15 participating madrasahs × 12 students = 180 students.
+
+Each participating school sends:
+- 6 male participants.
+- 6 female participants.
+
+Do not confuse the invited school target (15–20) with the planned participation target (15).
+
+Do not change the target to 200, 220, or another amount.
+
+Do not describe the fee as Rp250.000 per participant.
+
+It is Rp250.000 PER MADRASAH.
+
+VERY IMPORTANT RULE INTERPRETATION:
+
+The proposal identifies three competition branches and twelve representatives per school.
+
+However, the proposal does not explain the exact distribution of those twelve students across each competition.
+
+Therefore:
+- Do not invent individual participant allocations.
+- Do not invent team sizes per competition.
+- Do not claim every individual participant must compete in all three competitions.
+- Do not create detailed participation rules that do not exist in the proposal.
+
+Display only the information that is officially established.
+
+---
+
+# PART 6. OFFICIAL COMPETITION INFORMATION
+
+MYF 2027 has EXACTLY THREE main competition branches.
+
+No additional competition categories may be introduced.
+
+## 6.1 PBB (Peraturan Baris-Berbaris)
+
+Purpose:
+
+Develop discipline, firmness, coordination, movement accuracy, leadership, and teamwork within a unified formation.
+
+Suggested visual direction:
+
+Photographic or illustrative presentation of Indonesian student marching formations.
+
+Do not invent technical judging criteria or formation regulations.
+
+## 6.2 TARI
+
+Purpose:
+
+Provide an opportunity to express creativity, artistic expression, cultural richness, teamwork, and artistic ability on stage.
+
+Suggested visual direction:
+
+A student dance performance or stage composition.
+
+Do not arbitrarily define specific dance styles or costume requirements.
+
+## 6.3 YEL-YEL
+
+Purpose:
+
+Develop creativity, enthusiasm, communication, teamwork, and the positive expression of group identity.
+
+Suggested visual direction:
+
+A student team performing a coordinated cheer.
+
+Do not invent scoring systems, prohibited actions, team composition rules, or technical requirements.
+
+DESIGN REQUIREMENTS:
+
+- Present the three competitions as three clearly distinguishable visual experiences.
+- Each competition should have its own visual identity within the same design system.
+- Use relevant imagery.
+- Make the cards interactive where appropriate.
+- Ensure the descriptions remain faithful to the proposal.
+
+---
+
+# PART 7. OFFICIAL EVENT SCHEDULE
+
+Replace all incorrect schedules with the following official schedule.
+
+Event day:
+
+Sabtu, 23 Januari 2027.
+
+Timezone:
+
+WITA.
+
+| Time | Activity | Participants |
+|---|---|---|
+| 07.00–08.00 | Registrasi Peserta | Seluruh peserta dan tamu undangan |
+| 08.00–09.00 | Pembukaan Kegiatan | Seluruh peserta dan tamu undangan |
+| 09.00–09.15 | Coffee Break | Seluruh peserta |
+| 09.15–15.00 | Lomba PBB dan Yel-Yel | Peserta lomba |
+| 15.30–17.30 | Lomba Tari | Peserta lomba |
+| 17.30–19.30 | Ishoma | Seluruh peserta |
+| 19.30–21.00 | Lanjutan Lomba Tari | Peserta lomba |
+| 21.00–22.00 | Penutupan dan Pengumuman Kejuaraan | Seluruh peserta dan tamu undangan |
+
+IMPORTANT:
+- The PBB and Yel-yel competitions are scheduled together in the same time block.
+- The dance competition has two separate time blocks.
+- Do not invent a schedule for 15.00–15.30.
+- Do not invent additional ceremonies.
+- Do not change the time windows.
+- Do not move the award announcement to another time.
+
+DESIGN:
+
+Create a clear visual timeline.
+
+Desktop:
+Use a spacious timeline, structured agenda, or editorial schedule layout.
+
+Mobile:
+Use a vertical timeline with readable time labels.
+
+Ensure the complete schedule is accessible on smartphones.
+
+---
+
+# PART 8. OFFICIAL AWARDS & CERTIFICATES
+
+The proposal establishes the following award policy.
+
+WINNERS:
+
+- Receive TISKA.
+- Receive printed championship certificates prepared by the committee.
+- Receive awards according to committee provisions.
+
+ALL PARTICIPANTS:
+
+- Receive certificates of participation in PDF format.
+
+Make the distinction very clear.
+
+Do not promise:
+- Cash prizes.
+- Scholarships.
+- Electronic devices.
+- Medals.
+- Guaranteed trophies for every participant.
+- Other unmentioned awards.
+
+Do not expand the meaning of TISKA without reliable confirmation.
+
+---
+
+# PART 9. REGISTRATION COST & PAYMENT INFORMATION
+
+Official registration fee:
+
+**Rp250.000 per madrasah.**
+
+This amount must be prominently and accurately displayed in the registration section.
+
+Do not display:
+- Rp250.000 per participant.
+- Different registration prices.
+- Arbitrary additional charges.
+
+IMPORTANT PAYMENT ACCOUNT DISTINCTION:
+
+The proposal's page 12 contains the following account information:
+
+Bank: Muamalat.
+
+Account number: 8110077459.
+
+Account holder: Komite MA Muhammadiyah.
+
+HOWEVER:
+
+The relevant page is specifically titled:
+
+"INFORMASI PENYALURAN DONASI"
+
+The account is presented as the official OPDIM donation and sponsorship payment channel.
+
+The proposal does NOT explicitly state that this is also the registration payment account for the Rp250.000 school registration fee.
+
+Therefore, DO NOT automatically present this account as the registration payment destination.
+
+Until the committee confirms the registration payment mechanism:
+- Display the registration fee of Rp250.000 per madrasah.
+- Instruct participants to contact the official committee for registration payment instructions.
+- Do not label the donation account as a registration account.
+- Do not invent a different account.
+- Do not claim payment has been completed.
+
+OPTIONAL DONATION SECTION:
+
+If the existing website contains a dedicated donation or sponsorship section, the account may be displayed there with the correct label:
+
+"Rekening Resmi Penyaluran Donasi OPDIM"
+
+Keep it separate from registration.
+
+---
+
+# PART 10. OFFICIAL COMMITTEE CONTACTS
+
+The proposal provides TWO official committee WhatsApp contacts.
+
+CONTACT 1:
+
+Name:
+Selvianingsih Salilama, S.Pd.
+
+Phone:
++62 853-9462-4668
+
+WhatsApp URL:
+https://wa.me/6285394624668
+
+CONTACT 2:
+
+Name:
+Rafael Ahmad Baihaqih Djafara
+
+Phone:
++62 838-5035-9403
+
+WhatsApp URL:
+https://wa.me/6283850359403
+
+Display both contacts accurately.
+
+Do not:
+- Change their names.
+- Change their numbers.
+- Add fabricated contacts.
+- Create fake WhatsApp links.
+- Display one number as if it were the only official contact.
+
+Provide functional WhatsApp buttons for both contacts.
+
+On the Contact section, use a clear interface that allows participants to choose which official contact to reach.
+
+---
+
+# PART 11. HOMEPAGE CONTENT REFINEMENT
+
+Inspect the entire homepage and make sure each section communicates the correct event identity.
+
+## 11.1 Hero
+
+Hero must prominently communicate:
+
+OPDIM VISTARA 2026/2027 PRESENTS
+
+MUHAMMADIYAH
+YOUTH FESTIVAL
+2027
+
+"Satu Jiwa, Satu Gerakan, Sejuta Prestasi"
+
+Event date:
+Sabtu, 23 Januari 2027.
+
+Location:
+MA Muhammadiyah Unggulan Kota Gorontalo.
+
+The hero should have a strong headline and recognizable MYF identity.
+
+Preserve the existing hero animation and improve its text accuracy.
+
+## 11.2 About
+
+Explain:
+- What MYF is.
+- Why it is held.
+- Who organizes it.
+- Its educational and Islamic foundations.
+- Its purpose in developing students.
+- Its role in inter-school relationships.
+
+Use official proposal material.
+
+Do not invent an unrelated vision or mission.
+
+## 11.3 Event Objectives
+
+Present all seven official objectives.
+
+## 11.4 Competition Categories
+
+Present exactly:
+- PBB.
+- Tari.
+- Yel-yel.
+
+## 11.5 Participant Target
+
+Present:
+- 15–20 invited schools.
+- 15 target participating schools.
+- 12 representatives per school.
+- 6 male and 6 female participants.
+- Target of 180 students.
+
+## 11.6 Registration Information
+
+Present:
+- Eligibility.
+- Quota.
+- Registration fee.
+- Registration procedure.
+- Tally form entry point.
+- WhatsApp confirmation procedure.
+
+## 11.7 Schedule
+
+Use the exact official schedule in Part 7.
+
+## 11.8 Awards
+
+Accurately distinguish winners' awards from participant certificates.
+
+## 11.9 FAQ
+
+Update FAQ answers to reflect the actual proposal.
+
+Suggested questions:
+
+1. Apa itu Muhammadiyah Youth Festival 2027?
+2. Siapa yang dapat mengikuti MYF?
+3. Apa saja cabang perlombaan yang diselenggarakan?
+4. Berapa jumlah peserta dari setiap madrasah?
+5. Berapa jumlah peserta putra dan putri?
+6. Berapa biaya pendaftaran?
+7. Kapan MYF dilaksanakan?
+8. Di mana lokasi kegiatan?
+9. Bagaimana cara melakukan pendaftaran?
+10. Bagaimana cara mengonfirmasi pendaftaran?
+11. Bagaimana peserta memperoleh sertifikat?
+12. Siapa narahubung resmi MYF?
+
+Only use answers supported by the proposal.
+
+If payment instructions are not fully established, refer visitors to the official contacts.
+
+---
+
+# PART 12. TALLY FORM & REGISTRATION WORKFLOW
+
+The existing registration architecture must remain:
+
+MAIN WEBSITE:
+https://myf.my.id
+
+EXTERNAL REGISTRATION FORM:
+Tally.
+
+THANK YOU PAGE:
+https://myf.my.id/thank-you
+
+CONFIRMATION:
+Official committee WhatsApp.
+
+Required workflow:
+
+1. Visitor opens the MYF website.
+2. Visitor learns about the event.
+3. Visitor reads eligibility and registration requirements.
+4. Visitor clicks "Daftar Sekarang".
+5. Visitor is redirected to the existing Tally form.
+6. Visitor fills out and submits the form.
+7. Tally redirects the visitor to /thank-you.
+8. Thank You Page explains the next administrative step.
+9. Visitor contacts the committee through WhatsApp.
+10. Visitor sends registration confirmation and proof of payment.
+11. Committee verifies the registration manually.
+
+IMPORTANT:
+
+Do not replace the existing Tally URL if a working and correctly configured URL is already present.
+
+Keep the Tally URL centralized in the existing configuration.
+
+Do not introduce Supabase or a new registration database.
+
+Do not create a local registration form unless it is explicitly required for another purpose.
+
+Do not pretend the Tally redirect has been configured from within the website source code.
+
+If Tally's completion redirect needs configuration, clearly document that it must be set in the Tally dashboard.
+
+---
+
+# PART 13. THANK YOU PAGE REFINEMENT
+
+Route:
+
+/thank-you
+
+The page must clearly communicate that the form has been submitted, not that the payment or registration has already been verified.
+
+Suggested headline:
+
+"FORMULIR BERHASIL DIKIRIM!"
+
+Supporting copy:
+
+"Terima kasih telah mendaftarkan kontingen Anda dalam Muhammadiyah Youth Festival 2027."
+
+Next step heading:
+
+"SELESAIKAN KONFIRMASI PENDAFTARAN"
+
+Explanation:
+
+"Setelah mengirimkan formulir, silakan hubungi salah satu narahubung resmi panitia melalui WhatsApp untuk melakukan konfirmasi pendaftaran dan mengirimkan bukti pembayaran."
+
+Display two contact options:
+
+1. Selvianingsih Salilama, S.Pd.
+2. Rafael Ahmad Baihaqih Djafara.
+
+Each option must have its own WhatsApp button.
+
+Use a prefilled message that includes:
+
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+Halo, Panitia Muhammadiyah Youth Festival 2027.
+
+Saya ingin melakukan konfirmasi pendaftaran kontingen.
+
+Nama Sekolah/Madrasah:
+Nama Ketua Kontingen:
+Nama Guru/Pendamping:
+
+Saya telah mengisi formulir pendaftaran MYF melalui website resmi.
+
+Mohon informasi lebih lanjut mengenai proses konfirmasi pembayaran.
+
+Saya juga akan melampirkan bukti pembayaran melalui pesan ini.
+
+Terima kasih.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+
+The visitor must manually press Send in WhatsApp.
+
+The visitor must manually attach the payment proof.
+
+Do not claim WhatsApp sends anything automatically.
+
+Add an important note:
+
+"Pengiriman formulir belum berarti pendaftaran dinyatakan resmi. Pendaftaran akan dikonfirmasi setelah proses verifikasi oleh panitia."
+
+The Thank You Page must also provide a working button back to the homepage.
+
+---
+
+# PART 14. INFORMATION THAT MUST NOT BE INVENTED OR INCORRECTLY PUBLISHED
+
+Review the proposal appendices and distinguish public event information from internal administrative documentation.
+
+The following information needs special handling.
+
+## 14.1 Budget
+
+The proposal lists a total expenditure requirement of:
+
+Rp18.193.000.
+
+This is the internal RAB of the event.
+
+Do not automatically display the full RAB or internal expenditure breakdown on the public participant-facing website.
+
+Only include it if the website explicitly has a separate, approved transparency section.
+
+## 14.2 Donor list
+
+The donor list tables in the proposal are blank.
+
+Do not invent sponsor names, donor names, or partnership logos.
+
+Do not imply that a company or institution has officially sponsored MYF without confirmation.
+
+## 14.3 Committee roster
+
+The proposal contains an internal committee structure.
+
+Do not unnecessarily display the entire internal committee roster on the homepage.
+
+The public website should prioritize official event information and authorized contact details.
+
+## 14.4 Event scale
+
+Do not advertise MYF as an officially national-scale competition or claim a number of participating schools that has not been established.
+
+Use the actual invitation target and participation target.
+
+## 14.5 Competition rules
+
+Do not generate:
+- Competition scoring systems.
+- Rules for each competition.
+- Dress codes.
+- Equipment requirements.
+- Team structures.
+- Technical judging criteria.
+
+These are not sufficiently described in the proposal.
+
+If such a section already exists, flag it for committee confirmation rather than presenting invented rules as official.
+
+---
+
+# PART 15. VISUAL & UI REFINEMENT
+
+Preserve the existing design identity:
+
+ROYAL PURPLE × MODERN YOUTH × GOLDEN ELEGANCE.
+
+Existing palette:
+
+- #2D1B69
+- #4A2C8A
+- #6B3FA0
+- #845CBC
+- #B99AE1
+- #F5F0FC
+- #C9A84C
+
+Do not unnecessarily replace this palette.
+
+Improve the interface where needed.
+
+Focus on:
+- Better typography hierarchy.
+- Better text readability.
+- Correct information density.
+- Consistent cards.
+- Better section spacing.
+- Strong visual storytelling.
+- Improved mobile experience.
+- Clearer registration CTAs.
+- More intuitive event schedule.
+- More informative competition sections.
+
+Keep meaningful animations, kinetic typography, scroll transitions, and microinteractions.
+
+However, factual information must always remain readable and accessible.
+
+The design should support the content, not obscure it.
+
+---
+
+# PART 16. GLOBAL CONTENT AUDIT
+
+This phase is mandatory.
+
+Search through every existing source file for incorrect information.
+
+Check:
+- Homepage.
+- Hero.
+- About.
+- Competition cards.
+- Schedule.
+- Registration.
+- FAQ.
+- Footer.
+- Navigation.
+- Thank You Page.
+- Countdown.
+- SEO title.
+- SEO description.
+- Open Graph.
+- Social sharing metadata.
+- Image alt text.
+- Configuration files.
+- Any other page or component.
+
+Search especially for:
+- January 25.
+- 25 Januari 2027.
+- Wrong event dates.
+- Wrong participant targets.
+- Wrong school eligibility.
+- Wrong registration price.
+- Wrong competition categories.
+- Incorrect competition descriptions.
+- Incorrect schedules.
+- Fabricated prizes.
+- Invented payment details.
+- Incorrect organizer information.
+
+Remove duplicated and contradictory content.
+
+Ensure that one source of truth is used for dates, fees, contacts, and other shared information.
+
+Prefer centralized configuration or data files.
+
+If multiple components use the same fact, they should all reference the same authoritative data.
+
+---
+
+# PART 17. RESPONSIVE & FUNCTIONAL TESTING
+
+After making content corrections, test the entire website.
+
+DESKTOP:
+- Hero layout.
+- Navigation.
+- Section hierarchy.
+- Competition cards.
+- Timeline.
+- Registration CTA.
+- FAQ.
+- Footer.
+- Thank You Page.
+
+MOBILE:
+- Navbar.
+- Hero text.
+- Countdown.
+- Section readability.
+- Competition layouts.
+- Timeline.
+- Registration buttons.
+- WhatsApp contacts.
+- FAQ.
+- Thank You Page.
+
+FUNCTIONAL:
+- All navigation links.
+- All internal routes.
+- Tally URL.
+- WhatsApp links.
+- WhatsApp message encoding.
+- Countdown.
+- FAQ interactions.
+- CTA buttons.
+- Return-to-home navigation.
+
+Ensure there are:
+- No broken routes.
+- No missing assets.
+- No horizontal overflow.
+- No console errors caused by the modifications.
+- No incorrect event information.
+- No duplicated conflicting facts.
+
+---
+
+# PART 18. FINAL DELIVERABLE
+
+After implementation, provide a concise development report containing:
+
+## A. Content Corrections
+
+List all inaccurate information that was found and corrected.
+
+## B. New or Improved Sections
+
+List the sections that were added or improved.
+
+## C. Registration Integration
+
+Confirm whether the existing Tally integration remains functional and whether the Thank You Page is correctly linked.
+
+## D. WhatsApp Integration
+
+Confirm that both official contact numbers are correctly integrated.
+
+## E. Remaining Information to Confirm
+
+List any information that the proposal does not establish, especially:
+- Official registration payment destination.
+- Detailed competition rules.
+- Additional registration deadlines, if absent.
+- Additional technical details that have not been approved.
+
+Do not silently guess missing information.
+
+## F. Testing Results
+
+Report which routes and functionalities have actually been tested.
+
+Never claim that something was successfully tested if it was not.
+
+---
+
+# FINAL EXECUTION DIRECTIVE
+
+Start by auditing the EXISTING website and the complete official MYF proposal.
+
+Compare every existing factual statement with the proposal.
+
+Create an internal correction checklist, then implement all corrections directly into the existing project.
+
+Do not stop at explaining what needs to be fixed.
+
+Do not simply produce another design proposal.
+
+Modify the actual website source code.
+
+Preserve the existing design wherever it works well.
+
+Correct the content, strengthen the information architecture, complete missing information, and test the resulting website.
+
+The final product must communicate the real identity, actual objectives, actual participants, actual competition branches, actual schedule, actual registration fee, and actual administrative information of Muhammadiyah Youth Festival 2027.
+
+The highest priority is:
+
+**100% factual consistency with the official MYF proposal.**
+
+A visually impressive website with incorrect information is not a successful MYF website.
+
+Build an accurate, credible, elegant, and professionally executed digital home for:
+
+MUHAMMADIYAH YOUTH FESTIVAL 2027.
+
+"Satu Jiwa, Satu Gerakan, Sejuta Prestasi."

@@ -84,9 +84,9 @@ export function RegistrationModal() {
                 </h3>
 
                 <p className="text-sm sm:text-base text-[#D7C7F0] leading-relaxed mb-5">
-                  Seluruh pendaftaran kontingen (12 peserta untuk 3 cabang perlombaan) diproses
-                  melalui formulir resmi Tally. Saat ini panitia belum menautkan URL Tally aktif
-                  pada konfigurasi website.
+                  Seluruh pendaftaran kontingen (12 peserta: 6 putra dan 6 putri untuk cabang PBB,
+                  Tari, dan Yel-Yel) diproses melalui formulir resmi Tally. Saat ini panitia belum
+                  menautkan URL Tally aktif pada konfigurasi website.
                 </p>
 
                 <div className="rounded-lg bg-[#160C38] border border-white/10 p-4 mb-6 space-y-2.5 text-xs sm:text-sm text-[#D7C7F0]">

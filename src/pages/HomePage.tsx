@@ -7,6 +7,7 @@ import { Competitions } from '../components/sections/Competitions';
 import { Schedule } from '../components/sections/Schedule';
 import { Requirements } from '../components/sections/Requirements';
 import { RegistrationProcess } from '../components/sections/RegistrationProcess';
+import { Awards } from '../components/sections/Awards';
 import { FAQ } from '../components/sections/FAQ';
 import { FinalCTA } from '../components/sections/FinalCTA';
 import { Contact } from '../components/sections/Contact';
@@ -26,6 +27,7 @@ export function HomePage() {
         <Schedule />
         <Requirements />
         <RegistrationProcess />
+        <Awards />
         <FAQ />
         <FinalCTA />
         <Contact />

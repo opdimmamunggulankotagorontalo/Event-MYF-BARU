@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { SITE_CONFIG } from '../../config/site';
+import { OFFICIAL_CONTACTS, SITE_CONFIG, getWhatsAppUrl } from '../../config/site';
 import { BrandEmblem } from '../ui/BrandEmblem';
 
 export function Footer() {
@@ -33,6 +33,10 @@ export function Footer() {
               Diselenggarakan oleh {SITE_CONFIG.organizer.organization} (
               {SITE_CONFIG.organizer.period}), {SITE_CONFIG.organizer.institution}.
             </p>
+
+            <p className="text-xs text-[#CFC0E8]">
+              {SITE_CONFIG.eventDateDisplay} · {SITE_CONFIG.eventHoursDisplay}
+            </p>
           </div>
 
           {/* Navigation Mirror */}
@@ -52,6 +56,14 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <a
+                  href={resolveHref('#awards')}
+                  className="text-[#CFC0E8] hover:text-white transition-colors"
+                >
+                  Penghargaan
+                </a>
+              </li>
+              <li>
                 <Link
                   to="/thank-you"
                   className="text-[#CFC0E8] hover:text-white transition-colors"
@@ -62,19 +74,34 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Official Contact & Social */}
+          {/* Official Contacts & Location */}
           <div className="md:col-span-4">
             <h3 className="text-xs font-semibold tracking-wider text-[#E2C675] mb-4">
-              Kontak & Kanal Resmi
+              Narahubung Resmi &amp; Lokasi
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#CFC0E8]">
-              <li>{SITE_CONFIG.contact.contactPersonName}</li>
-              <li className="font-mono tabular-nums text-xs sm:text-sm text-[#E2C675]">
-                {SITE_CONFIG.contact.whatsappDisplay}
+            <ul className="space-y-3 text-sm text-[#CFC0E8]">
+              {OFFICIAL_CONTACTS.map((contact) => (
+                <li key={contact.id}>
+                  <a
+                    href={getWhatsAppUrl(undefined, contact.whatsappNumber)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex flex-col hover:text-white transition-colors"
+                  >
+                    <span className="font-medium text-white group-hover:text-[#E2C675] transition-colors">
+                      {contact.name}
+                    </span>
+                    <span className="font-mono tabular-nums text-xs text-[#E2C675]">
+                      {contact.phoneDisplay}
+                    </span>
+                  </a>
+                </li>
+              ))}
+              <li className="pt-1 text-xs text-[#B99AE1]">
+                {SITE_CONFIG.contact.secretariatAddress}
               </li>
-              <li>{SITE_CONFIG.contact.secretariatAddress}</li>
-              <li>
-                {SITE_CONFIG.contact.instagramUrl ? (
+              {SITE_CONFIG.contact.instagramUrl && (
+                <li>
                   <a
                     href={SITE_CONFIG.contact.instagramUrl}
                     target="_blank"
@@ -84,10 +111,8 @@ export function Footer() {
                     <span>Instagram Resmi</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
-                ) : (
-                  <span className="text-[#B99AE1]">{SITE_CONFIG.contact.instagramHandle}</span>
-                )}
-              </li>
+                </li>
+              )}
             </ul>
           </div>
         </div>
@@ -95,11 +120,10 @@ export function Footer() {
         {/* Quiet Copyright Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9D85C9]">
           <p>
-            &copy; 2027 {SITE_CONFIG.eventName} · {SITE_CONFIG.organizer.period}. All rights
-            reserved.
+            &copy; 2027 {SITE_CONFIG.eventName} · {SITE_CONFIG.organizer.fullPeriodLabel}.
           </p>
           <p>
-            Official Portal:{' '}
+            Portal Resmi:{' '}
             <span className="text-[#CFC0E8] font-mono">myf.my.id</span>
           </p>
         </div>
