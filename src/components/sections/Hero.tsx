@@ -5,6 +5,8 @@ import { SITE_CONFIG } from '../../config/site';
 import { OfficialBrandLockup, VistaraMascot } from '../ui/BrandEmblem';
 import { RegisterAction } from '../ui/RegisterAction';
 import { Countdown } from '../ui/Countdown';
+import heroBgDesktopUrl from '../../assets/images/latar-background-desktop.webp';
+import heroBgMobileUrl from '../../assets/images/latar-background-mobile.webp';
 
 const PARTICLES = [
   { top: '16%', left: '12%', size: 3, delay: 0, duration: 7 },
@@ -32,8 +34,26 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden bg-[#170C3B] pt-24 pb-14 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
     >
-      {/* Atmospheric Royal Purple Radial Lighting */}
+      {/* Atmospheric Background Photo (Mobile & Desktop) + Royal Purple Radial Lighting */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Official Responsive Background Photos (Low Opacity + Smooth Bottom Fade) */}
+        <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.72)_48%,rgba(0,0,0,0.18)_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.72)_48%,rgba(0,0,0,0.18)_82%,transparent_100%)]">
+          <picture className="block h-full w-full">
+            <source media="(min-width: 768px)" srcSet={heroBgDesktopUrl} />
+            <img
+              src={heroBgMobileUrl}
+              alt=""
+              width={1067}
+              height={1600}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-[center_45%] md:object-[center_24%] opacity-[0.18] md:opacity-[0.16] mix-blend-luminosity"
+            />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#170C3B]/55 via-[#170C3B]/45 to-[#170C3B]" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#170C3B]/70 via-[#170C3B]/25 to-[#170C3B]/65" />
+        </div>
+
         <div className="animate-ambient absolute -top-32 left-1/2 -translate-x-1/2 h-[540px] w-[960px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(107,63,160,0.48)_0%,rgba(45,27,105,0.22)_48%,transparent_75%)] blur-2xl" />
         <div className="absolute -bottom-40 right-[-10%] h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(201,168,76,0.14)_0%,transparent_70%)] blur-3xl" />
 

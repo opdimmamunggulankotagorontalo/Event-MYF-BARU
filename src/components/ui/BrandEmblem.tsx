@@ -3,6 +3,7 @@ import opdimLogoUrl from '../../assets/images/logo-opdim.webp';
 import vistaraLogoUrl from '../../assets/images/logo-vistara.webp';
 import vistaraCrestUrl from '../../assets/images/vistara-crest.webp';
 import vistaraMascotUrl from '../../assets/images/maskot-vistara.webp';
+import { SkeletonImage } from './SkeletonImage';
 
 interface LogoProps {
   className?: string;
@@ -10,16 +11,23 @@ interface LogoProps {
   priority?: boolean;
 }
 
+const hasFixedWidth = (className: string) => /\bw-(?!auto)\S+/.test(className);
+
 export function OpdimLogo({ className = 'h-10 w-auto', priority = false }: LogoProps) {
   return (
-    <img
+    <SkeletonImage
       src={opdimLogoUrl}
       alt="Logo resmi OPDIM Madrasah Aliyah Muhammadiyah Unggulan Kota Gorontalo"
       width={512}
       height={490}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      className={`object-contain select-none ${className}`}
+      clipOverflow={false}
+      showErrorIcon={false}
+      aspectRatio={hasFixedWidth(className) ? undefined : '512 / 490'}
+      className={className}
+      imgClassName="h-full w-full object-contain select-none"
+      skeletonClassName="rounded-lg border border-white/10"
     />
   );
 }
@@ -30,18 +38,23 @@ export function VistaraLogo({
   priority = false,
 }: LogoProps) {
   return (
-    <img
+    <SkeletonImage
       src={vistaraLogoUrl}
       alt="Logo resmi Kabinet VISTARA OPDIM 2026/2027"
       width={602}
       height={640}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      className={`object-contain select-none ${
+      clipOverflow={false}
+      showErrorIcon={false}
+      aspectRatio={hasFixedWidth(className) ? undefined : '602 / 640'}
+      className={className}
+      imgClassName={`h-full w-full object-contain select-none ${
         onDark
           ? 'drop-shadow-[0_0_2px_rgba(245,240,252,0.55)] drop-shadow-[0_4px_14px_rgba(185,154,225,0.32)]'
           : ''
-      } ${className}`}
+      }`}
+      skeletonClassName="rounded-lg border border-white/10"
     />
   );
 }
@@ -52,32 +65,42 @@ export function VistaraCrest({
   priority = false,
 }: LogoProps) {
   return (
-    <img
+    <SkeletonImage
       src={vistaraCrestUrl}
       alt="Emblem Kabinet VISTARA"
       width={256}
       height={210}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      className={`object-contain select-none ${
+      clipOverflow={false}
+      showErrorIcon={false}
+      aspectRatio={hasFixedWidth(className) ? undefined : '256 / 210'}
+      className={className}
+      imgClassName={`h-full w-full object-contain select-none ${
         onDark
           ? 'drop-shadow-[0_0_2px_rgba(245,240,252,0.5)] drop-shadow-[0_2px_10px_rgba(185,154,225,0.3)]'
           : ''
-      } ${className}`}
+      }`}
+      skeletonClassName="rounded-md border border-white/10"
     />
   );
 }
 
 export function VistaraMascot({ className = 'w-44 h-auto', priority = false }: LogoProps) {
   return (
-    <img
+    <SkeletonImage
       src={vistaraMascotUrl}
       alt="Maskot Kristal VISTARA — Muhammadiyah Youth Festival 2027"
       width={709}
       height={1080}
       loading={priority ? 'eager' : 'lazy'}
       decoding="async"
-      className={`object-contain select-none drop-shadow-[0_14px_28px_rgba(107,63,160,0.34)] ${className}`}
+      clipOverflow={false}
+      showErrorIcon={false}
+      aspectRatio={hasFixedWidth(className) ? undefined : '709 / 1080'}
+      className={className}
+      imgClassName="h-full w-full object-contain select-none drop-shadow-[0_14px_28px_rgba(107,63,160,0.34)]"
+      skeletonClassName="rounded-2xl border border-white/10"
     />
   );
 }

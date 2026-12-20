@@ -6,12 +6,12 @@
  * 3. YEL-YEL
  */
 
-import pbb640 from '../assets/images/myf_pbb_640.webp';
-import pbb1200 from '../assets/images/myf_pbb_1200.webp';
-import tari640 from '../assets/images/myf_tari_640.webp';
-import tari1200 from '../assets/images/myf_tari_1200.webp';
-import yelyel640 from '../assets/images/myf_yelyel_640.webp';
-import yelyel1200 from '../assets/images/myf_yelyel_1200.webp';
+import pbb640 from '../assets/images/lomba-pbb_640.webp';
+import pbb1200 from '../assets/images/lomba-pbb_1200.webp';
+import tari640 from '../assets/images/lomba-tari_640.webp';
+import tari1200 from '../assets/images/lomba-tari_1200.webp';
+import yelyel640 from '../assets/images/lomba-yel-yel_640.webp';
+import yelyel1200 from '../assets/images/lomba-yel-yel_1200.webp';
 
 export interface CompetitionBranch {
   id: string;
@@ -22,6 +22,7 @@ export interface CompetitionBranch {
   image: string;
   imageSrcSet: string;
   imageAlt: string;
+  imagePosition: string;
   accentLabel: string;
   scheduleBlock: string;
   shortDescription: string;
@@ -48,7 +49,8 @@ export const COMPETITIONS: CompetitionBranch[] = [
     image: pbb1200,
     imageSrcSet: `${pbb640} 640w, ${pbb1200} 1200w`,
     imageAlt:
-      'Ilustrasi tim pelajar madrasah melaksanakan formasi Peraturan Baris-Berbaris (PBB) secara serempak dalam nuansa Muhammadiyah Youth Festival 2027',
+      'Kontingen pelajar berseragam Hizbul Wathan berbaris rapi membawa tongkat formasi dalam cabang Lomba Peraturan Baris-Berbaris (PBB)',
+    imagePosition: 'object-[center_42%]',
     accentLabel: 'Kedisiplinan & Kepemimpinan',
     scheduleBlock: '09.15–15.00 WITA (Sabtu, 23 Januari 2027)',
     shortDescription:
@@ -72,7 +74,8 @@ export const COMPETITIONS: CompetitionBranch[] = [
     image: tari1200,
     imageSrcSet: `${tari640} 640w, ${tari1200} 1200w`,
     imageAlt:
-      'Ilustrasi penampilan seni tari pelajar madrasah di atas panggung Muhammadiyah Youth Festival 2027 dengan tata cahaya ungu dan emas',
+      'Tim pelajar tampil serempak mengenakan busana tari tradisi bernuansa batik di atas panggung dalam cabang Lomba Tari',
+    imagePosition: 'object-[center_42%]',
     accentLabel: 'Ekspresi Seni & Budaya',
     scheduleBlock: '15.30–17.30 WITA & 19.30–21.00 WITA',
     shortDescription:
@@ -96,7 +99,8 @@ export const COMPETITIONS: CompetitionBranch[] = [
     image: yelyel1200,
     imageSrcSet: `${yelyel640} 640w, ${yelyel1200} 1200w`,
     imageAlt:
-      'Ilustrasi tim pelajar madrasah menampilkan yel-yel kreatif dengan kekompakan dan semangat tinggi di Muhammadiyah Youth Festival 2027',
+      'Kontingen pelajar berbaret hijau tampil penuh semangat dan kekompakan meneriakkan yel-yel tim di lapangan lomba',
+    imagePosition: 'object-[center_26%]',
     accentLabel: 'Kreativitas & Semangat Tim',
     scheduleBlock: '09.15–15.00 WITA (Sabtu, 23 Januari 2027)',
     shortDescription:

@@ -9,6 +9,7 @@ import {
 import { AnimatedSection } from '../shared/AnimatedSection';
 import { SectionHeading } from '../ui/SectionHeading';
 import { RegisterAction } from '../ui/RegisterAction';
+import { SkeletonImage } from '../ui/SkeletonImage';
 
 export function Competitions() {
   const [selectedBranch, setSelectedBranch] = useState<CompetitionBranch | null>(null);
@@ -88,23 +89,24 @@ export function Competitions() {
 
           <article className="rounded-xl border border-white/14 bg-[#2A1766]/80 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-[340px] bg-[#160C38] overflow-hidden">
-                <img
+              <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-[360px] bg-[#160C38] overflow-hidden">
+                <SkeletonImage
                   src={activeBranch.image}
                   srcSet={activeBranch.imageSrcSet}
                   sizes="(min-width: 1024px) 580px, 100vw"
                   width={1200}
-                  height={675}
+                  height={800}
                   loading="lazy"
                   decoding="async"
                   alt={activeBranch.imageAlt}
-                  className="h-full w-full object-cover object-center transition-transform duration-500"
+                  className="h-full w-full"
+                  imgClassName={`h-full w-full object-cover ${activeBranch.imagePosition} transition-transform duration-500`}
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#1A0E42] via-[#1A0E42]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#1A0E42]/20 lg:to-[#2A1766]/90"
+                  className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#1A0E42] via-[#1A0E42]/25 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#1A0E42]/20 lg:to-[#2A1766]/90"
                 />
-                <div className="absolute left-5 bottom-5 right-5 flex items-center justify-between gap-3">
+                <div className="absolute left-5 bottom-5 right-5 z-[3] flex items-center justify-between gap-3">
                   <span className="rounded-md border border-[#C9A84C]/50 bg-[#170C38]/85 px-3 py-1 text-xs font-semibold text-[#E2C675] backdrop-blur-sm">
                     {activeBranch.accentLabel}
                   </span>
@@ -177,23 +179,24 @@ export function Competitions() {
                   }`}
                 >
                   <div>
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#160C38]">
-                      <img
+                    <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#160C38]">
+                      <SkeletonImage
                         src={branch.image}
                         srcSet={branch.imageSrcSet}
                         sizes="(min-width: 768px) 380px, 100vw"
                         width={1200}
-                        height={675}
+                        height={800}
                         loading="lazy"
                         decoding="async"
                         alt={branch.imageAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full"
+                        imgClassName={`h-full w-full object-cover ${branch.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-[#26155E] via-transparent to-transparent"
+                        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#26155E] via-transparent to-transparent"
                       />
-                      <span className="absolute top-3 left-3 font-mono tabular-nums text-xs font-bold text-[#E2C675] bg-[#170C38]/85 border border-[#C9A84C]/40 px-2.5 py-1 rounded-md">
+                      <span className="absolute top-3 left-3 z-[3] font-mono tabular-nums text-xs font-bold text-[#E2C675] bg-[#170C38]/85 border border-[#C9A84C]/40 px-2.5 py-1 rounded-md">
                         {branch.index}
                       </span>
                     </div>
@@ -256,25 +259,26 @@ export function Competitions() {
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 w-full max-w-2xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-xl bg-[#20124D] border-t sm:border border-white/15 text-[#F5F0FC] shadow-2xl"
             >
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#160C38]">
-                <img
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#160C38]">
+                <SkeletonImage
                   src={selectedBranch.image}
                   srcSet={selectedBranch.imageSrcSet}
                   sizes="(min-width: 640px) 640px, 100vw"
                   width={1200}
-                  height={675}
+                  height={800}
                   alt={selectedBranch.imageAlt}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full"
+                  imgClassName={`h-full w-full object-cover ${selectedBranch.imagePosition}`}
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#20124D] via-[#20124D]/35 to-transparent"
+                  className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[#20124D] via-[#20124D]/35 to-transparent"
                 />
                 <button
                   type="button"
                   onClick={() => setSelectedBranch(null)}
                   aria-label="Tutup rincian cabang lomba"
-                  className="absolute right-3 top-3 sm:right-4 sm:top-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#170C38]/85 border border-white/20 text-white hover:bg-[#170C38] transition-colors cursor-pointer"
+                  className="absolute right-3 top-3 sm:right-4 sm:top-4 z-[3] inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#170C38]/85 border border-white/20 text-white hover:bg-[#170C38] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>

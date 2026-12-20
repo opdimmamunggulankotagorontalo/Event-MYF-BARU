@@ -160,12 +160,36 @@
   animation: ambientDrift 14s ease-in-out infinite;
 }
 
+/* Subtle shimmer animation for non-background image skeleton loaders */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-skeleton {
+  background: linear-gradient(
+    110deg,
+    rgba(45, 27, 105, 0.55) 20%,
+    rgba(132, 92, 188, 0.36) 45%,
+    rgba(201, 168, 76, 0.18) 50%,
+    rgba(132, 92, 188, 0.36) 55%,
+    rgba(45, 27, 105, 0.55) 80%
+  );
+  background-size: 220% 100%;
+  animation: skeletonShimmer 1.65s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-ambient {
+  .animate-ambient,
+  .animate-skeleton {
     animation: none;
   }
 }
